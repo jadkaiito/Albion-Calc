@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Albion Calculators</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg:#0e0e10;--bg2:#17171a;--bg3:#1f1f24;--bg4:#27272d;
+  --border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.12);
+  --text:#f0efe8;--text2:#9b9a94;--text3:#5a5a56;
+  --gold:#c8a84b;--gold2:#e8c86a;--gold-bg:rgba(200,168,75,0.10);--gold-glow:rgba(200,168,75,0.18);
+  --red:#e05c4a;--red-bg:rgba(224,92,74,0.10);
+  --green:#4caf7d;--green-bg:rgba(76,175,125,0.10);
+  --orange:#e09a4a;
+  --blue:#5b9cf6;--blue-bg:rgba(91,156,246,0.10);
+  --radius:12px;--radius-sm:8px;
+}
+body{font-family:'Inter',-apple-system,sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.6;min-height:100vh;background-image:radial-gradient(ellipse 80% 40% at 50% -10%,rgba(200,168,75,0.07) 0%,transparent 70%);}
+
+header{background:rgba(14,14,16,0.85);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:0.5px solid var(--border2);padding:0 28px;position:sticky;top:0;z-index:20;}
+.header-inner{max-width:980px;margin:0 auto;display:flex;align-items:stretch;}
+.logo{display:flex;align-items:center;gap:10px;padding:14px 28px 14px 0;border-right:0.5px solid var(--border);margin-right:6px;white-space:nowrap;}
+.logo-icon{width:28px;height:28px;background:linear-gradient(135deg,var(--gold),#a07830);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:15px;box-shadow:0 0 12px rgba(200,168,75,0.3);}
+.logo-text{font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:700;letter-spacing:-0.02em;}
+.logo-text span{color:var(--gold);}
+.tabs{display:flex;align-items:stretch;padding:0 4px;gap:2px;}
+.tab{display:flex;align-items:center;gap:7px;background:none;border:none;cursor:pointer;font-size:13px;font-weight:500;font-family:'Inter',sans-serif;color:var(--text3);padding:0 18px;position:relative;transition:color 0.2s;white-space:nowrap;}
+.tab:hover{color:var(--text2);}
+.tab.active{color:var(--gold2);}
+.tab.active::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:2px 2px 0 0;box-shadow:0 0 8px var(--gold-glow);}
+.tab-dot{width:6px;height:6px;border-radius:50%;background:var(--bg4);transition:background 0.2s,box-shadow 0.2s;}
+.tab.active .tab-dot{background:var(--gold);box-shadow:0 0 6px var(--gold);}
+
+main{max-width:980px;margin:0 auto;padding:28px 28px 80px;}
+.panel{display:none;animation:fadeIn 0.2s ease;}
+.panel.active{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+
+.card{background:var(--bg2);border:0.5px solid var(--border2);border-radius:var(--radius);padding:20px;margin-bottom:14px;transition:border-color 0.2s;}
+.card:hover{border-color:rgba(255,255,255,0.16);}
+.card-title{font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:0.09em;margin-bottom:16px;display:flex;align-items:center;gap:8px;}
+.card-title::before{content:'';display:inline-block;width:3px;height:12px;background:var(--gold);border-radius:2px;box-shadow:0 0 6px var(--gold-glow);}
+
+.grid{display:grid;gap:10px;}
+.g2{grid-template-columns:repeat(auto-fit,minmax(160px,1fr));}
+.g3{grid-template-columns:repeat(auto-fit,minmax(140px,1fr));}
+.g-sum{grid-template-columns:repeat(auto-fit,minmax(115px,1fr));}
+.g-suggest{grid-template-columns:1fr 1fr 1fr;gap:12px;}
+
+label{font-size:12px;color:var(--text2);display:block;margin-bottom:5px;font-weight:500;}
+.hint{font-size:11px;color:var(--text3);margin-top:4px;}
+
+input[type=text],input[type=number],select{width:100%;padding:8px 11px;background:var(--bg3);border:0.5px solid var(--border2);border-radius:var(--radius-sm);font-size:14px;font-family:'Inter',sans-serif;color:var(--text);outline:none;transition:border-color 0.15s,box-shadow 0.15s,background 0.15s;}
+input:hover,select:hover{border-color:rgba(255,255,255,0.18);background:var(--bg4);}
+input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-glow);background:var(--bg4);}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239b9a94' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;padding-right:30px;cursor:pointer;}
+select option{background:var(--bg3);}
+
+input[type=range]{-webkit-appearance:none;width:100%;height:4px;background:var(--bg4);border-radius:2px;border:none;outline:none;padding:0;}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--gold);cursor:pointer;box-shadow:0 0 6px var(--gold-glow);}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--gold);cursor:pointer;border:none;}
+
+.breakdown{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;}
+table{width:100%;border-collapse:collapse;font-size:13px;}
+th{text-align:left;font-size:11px;font-weight:500;color:var(--text3);padding-bottom:9px;border-bottom:0.5px solid var(--border2);letter-spacing:0.03em;}
+th:not(:first-child){text-align:right;}
+td{padding:7px 0;color:var(--text2);border-bottom:0.5px solid var(--border);}
+td:not(:first-child){text-align:right;color:var(--text);}
+tr:last-child td{border-bottom:none;}
+.total-row td{padding-top:10px;border-top:0.5px solid var(--border2);border-bottom:none;color:var(--text);font-weight:600;}
+.total-row td:last-child{color:var(--red)!important;}
+.tax-cell{color:var(--orange)!important;}
+
+.metric{background:var(--bg3);border:0.5px solid var(--border);border-radius:var(--radius-sm);padding:14px 16px;transition:border-color 0.2s,background 0.2s;}
+.metric:hover{border-color:var(--border2);background:var(--bg4);}
+.metric-label{font-size:11px;color:var(--text3);margin-bottom:5px;font-weight:500;text-transform:uppercase;letter-spacing:0.05em;}
+.metric-val{font-family:'Space Grotesk',sans-serif;font-size:19px;font-weight:600;color:var(--text);line-height:1.2;transition:color 0.3s,text-shadow 0.3s;}
+.metric-sub{font-size:11px;color:var(--text3);margin-top:3px;}
+.metric-highlight{background:var(--gold-bg);border-color:rgba(200,168,75,0.25);}
+.metric-highlight .metric-label{color:var(--gold);}
+.metric-highlight .metric-val{color:var(--gold2);}
+.metric-breakeven{background:var(--blue-bg);border-color:rgba(91,156,246,0.25);}
+.metric-breakeven .metric-label{color:var(--blue);}
+.metric-breakeven .metric-val{color:var(--blue);}
+
+/* PRICE SUGGESTION CARDS */
+.suggest-card{background:var(--bg3);border:0.5px solid var(--border);border-radius:var(--radius-sm);padding:16px;transition:border-color 0.2s,background 0.2s;}
+.suggest-card:hover{border-color:var(--border2);}
+.suggest-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
+.suggest-tier{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;}
+.suggest-tier-input{width:58px;padding:4px 8px;font-size:13px;font-family:'Space Grotesk',sans-serif;font-weight:600;text-align:center;background:var(--bg4);border:0.5px solid var(--border2);border-radius:6px;color:inherit;}
+.suggest-tier-input:focus{border-color:currentColor;box-shadow:none;background:var(--bg4);}
+.tier-low .suggest-tier{color:#64b5f6;}
+.tier-low{border-color:rgba(100,181,246,0.2);}
+.tier-mid .suggest-tier{color:var(--gold);}
+.tier-mid{border-color:rgba(200,168,75,0.2);}
+.tier-high .suggest-tier{color:var(--green);}
+.tier-high{border-color:rgba(76,175,125,0.2);}
+.suggest-price{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;margin:4px 0;}
+.suggest-profit{font-size:12px;margin-top:6px;}
+.suggest-roi{font-size:11px;color:var(--text3);margin-top:2px;}
+.suggest-desc{font-size:11px;color:var(--text3);margin-top:8px;padding-top:8px;border-top:0.5px solid var(--border);}
+
+.mat-row{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:8px;align-items:end;background:var(--bg3);border:0.5px solid var(--border);border-radius:var(--radius-sm);padding:12px;margin-bottom:8px;transition:border-color 0.2s;}
+.mat-row:hover{border-color:var(--border2);}
+.mat-row:last-child{margin-bottom:0;}
+
+.return-row{display:flex;align-items:center;gap:12px;margin-top:6px;}
+.return-val{font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:600;color:var(--gold2);white-space:nowrap;min-width:44px;}
+
+.btn{display:inline-flex;align-items:center;gap:5px;padding:7px 14px;border:0.5px solid var(--border2);border-radius:var(--radius-sm);background:var(--bg3);color:var(--text2);font-size:12px;font-weight:500;font-family:'Inter',sans-serif;cursor:pointer;transition:all 0.15s;}
+.btn:hover{background:var(--bg4);color:var(--text);border-color:rgba(255,255,255,0.18);}
+.btn:active{transform:scale(0.97);}
+.btn-gold{border-color:rgba(200,168,75,0.35);color:var(--gold);}
+.btn-gold:hover{background:var(--gold-bg);color:var(--gold2);border-color:var(--gold);}
+.btn-danger{color:var(--red);border-color:rgba(224,92,74,0.25);}
+.btn-danger:hover{background:var(--red-bg);border-color:var(--red);}
+.add-mat-wrap{display:flex;justify-content:flex-end;margin-top:10px;}
+
+.badge{display:inline-block;font-size:10px;font-weight:600;padding:2px 7px;border-radius:4px;text-transform:uppercase;letter-spacing:0.06em;margin-left:8px;vertical-align:middle;}
+.badge-gold{background:var(--gold-bg);color:var(--gold);}
+.badge-blue{background:var(--blue-bg);color:var(--blue);}
+
+.glow-green{color:var(--green)!important;text-shadow:0 0 12px rgba(76,175,125,0.4);}
+.glow-red{color:var(--red)!important;text-shadow:0 0 12px rgba(224,92,74,0.4);}
+.glow-gold{color:var(--gold2)!important;text-shadow:0 0 10px rgba(200,168,75,0.35);}
+
+@media(max-width:660px){
+  .breakdown{grid-template-columns:1fr;}
+  .g-suggest{grid-template-columns:1fr;}
+  header{padding:0 16px;}
+  main{padding:20px 16px 60px;}
+  .logo-text{display:none;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <div class="logo-icon">⚔️</div>
+      <div class="logo-text">Albion <span>Calc</span></div>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab active" role="tab" aria-selected="true" onclick="switchTab('upgrade',this)"><span class="tab-dot"></span> Upgrade</button>
+      <button class="tab" role="tab" aria-selected="false" onclick="switchTab('crafting',this)"><span class="tab-dot"></span> Crafting</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- ══════════════ UPGRADE ══════════════ -->
+<div id="panel-upgrade" class="panel active">
+
+  <div class="card">
+    <p class="card-title">Setup</p>
+    <div class="grid g2">
+      <div><label>Item type</label>
+        <select id="u-itemType" onchange="uOnItemType()">
+          <option value="">— Custom —</option>
+          <option value="head">Head (96)</option>
+          <option value="boots">Boots (96)</option>
+          <option value="cape">Cape (96)</option>
+          <option value="offhand">Off Hand (96)</option>
+          <option value="bag" selected>Bag (192)</option>
+          <option value="chest">Chest (192)</option>
+          <option value="weapon">Weapon (288)</option>
+        </select>
+      </div>
+      <div><label>Number of items</label><input type="number" id="u-num" value="1" min="1" oninput="uCalc()"></div>
+      <div><label>T4.0 buy price (silver)</label><input type="number" id="u-buyPrice" value="4399" min="0" oninput="uCalc()"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <p class="card-title">Taxes & fees</p>
+    <div class="grid g3">
+      <div><label>Buying tax (%)</label><input type="number" id="u-buyTax" value="2.5" min="0" step="0.1" oninput="uCalc()"><p class="hint">On each material purchase</p></div>
+      <div><label>Selling tax (%)</label><input type="number" id="u-sellTax" value="8" min="0" step="0.1" oninput="uCalc()"><p class="hint">On sale revenue</p></div>
+      <div><label>Setup fee (%)</label><input type="number" id="u-setupFee" value="2.5" min="0" step="0.1" oninput="uCalc()"><p class="hint">On sale revenue</p></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <p class="card-title">Materials per item</p>
+    <div class="grid g2">
+      <div><label>Runes needed</label><input type="number" id="u-runesQty" value="192" min="0" oninput="uCalc()"><p class="hint" id="u-runesHint">Set by item type</p></div>
+      <div><label>Rune price (silver)</label><input type="number" id="u-runePrice" value="10" min="0" oninput="uCalc()"></div>
+      <div><label>Souls needed</label><input type="number" id="u-soulsQty" value="192" min="0" oninput="uCalc()"><p class="hint" id="u-soulsHint">Set by item type</p></div>
+      <div><label>Soul price (silver)</label><input type="number" id="u-soulPrice" value="98" min="0" oninput="uCalc()"></div>
+      <div><label>Relics needed</label><input type="number" id="u-relicsQty" value="0" min="0" oninput="uCalc()"></div>
+      <div><label>Relic price (silver)</label><input type="number" id="u-relicPrice" value="0" min="0" oninput="uCalc()"></div>
+    </div>
+  </div>
+
+  <div class="breakdown">
+    <div class="card" style="margin-bottom:0">
+      <p class="card-title">Cost per item</p>
+      <table><thead><tr><th>Item</th><th>Base</th><th>Tax</th><th>Total</th></tr></thead>
+      <tbody id="u-perItemBody"></tbody></table>
+    </div>
+    <div class="card" style="margin-bottom:0">
+      <p class="card-title">Total materials needed</p>
+      <table><thead><tr><th>Item</th><th>Qty</th><th>Base</th><th>With tax</th></tr></thead>
+      <tbody id="u-totalMatsBody"></tbody></table>
+    </div>
+  </div>
+
+  <div class="card">
+    <p class="card-title">Key metrics</p>
+    <div class="grid g-sum">
+      <div class="metric metric-highlight"><p class="metric-label">Cost per item</p><p class="metric-val" id="u-m-cpi">—</p><p class="metric-sub">incl. all buying taxes</p></div>
+      <div class="metric metric-breakeven"><p class="metric-label">Break-even price</p><p class="metric-val" id="u-m-bep">—</p><p class="metric-sub">min. sell to not lose</p></div>
+      <div class="metric"><p class="metric-label">Total cost</p><p class="metric-val" id="u-s-cost" style="color:var(--red)">—</p><p class="metric-sub">all items combined</p></div>
+      <div class="metric"><p class="metric-label">ROI</p><p class="metric-val" id="u-m-roi">—</p><p class="metric-sub">profit ÷ total cost</p></div>
+      <div class="metric"><p class="metric-label">Profit / Loss</p><p class="metric-val" id="u-s-profit">—</p></div>
+      <div class="metric"><p class="metric-label">Margin</p><p class="metric-val" id="u-s-margin">—</p><p class="metric-sub">profit ÷ net revenue</p></div>
+    </div>
+  </div>
+
+  <!-- PRICE SUGGESTIONS -->
+  <div class="card">
+    <p class="card-title">Price suggestions <span class="badge badge-gold">Custom targets</span></p>
+    <p style="font-size:12px;color:var(--text2);margin-bottom:14px;">Set your target profit % for each tier — the suggested sell price is calculated automatically to hit that margin after all taxes.</p>
+    <div class="g-suggest grid" id="u-suggestions">
+      <!-- rendered by JS -->
+    </div>
+  </div>
+
+  <div class="card">
+    <p class="card-title">Selling fees breakdown</p>
+    <div style="margin-bottom:12px;">
+      <label>T4.1 sell price (silver) <span style="font-weight:400;color:var(--text3);">— for fees & summary below</span></label>
+      <input type="number" id="u-sellPrice" value="0" min="0" oninput="uCalc()">
+    </div>
+    <table>
+      <thead><tr><th>Fee</th><th>Rate</th><th>Amount</th></tr></thead>
+      <tbody>
+        <tr><td>Gross revenue</td><td>—</td><td id="u-sf-rev">—</td></tr>
+        <tr><td>Selling tax</td><td id="u-sf-strate" class="tax-cell">—</td><td id="u-sf-stamt" class="tax-cell">—</td></tr>
+        <tr><td>Setup fee</td><td id="u-sf-sfrate" class="tax-cell">—</td><td id="u-sf-sfamt" class="tax-cell">—</td></tr>
+        <tr><td>Total fees</td><td id="u-sf-trate" class="tax-cell">—</td><td id="u-sf-tamt" class="tax-cell">—</td></tr>
+        <tr class="total-row"><td colspan="2">Net revenue</td><td id="u-sf-net" style="color:var(--text)!important">—</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+<!-- ══════════════ CRAFTING ══════════════ -->
+<div id="panel-crafting" class="panel">
+
+  <div class="card">
+    <p class="card-title">Setup</p>
+    <div class="grid g2">
+      <div><label>Item name</label><input type="text" id="c-name" value="Crafted item" oninput="cCalc()"></div>
+      <div><label>Quantity to craft</label><input type="number" id="c-num" value="1" min="1" oninput="cCalc()"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <p class="card-title">Taxes & fees</p>
+    <div class="grid g3">
+      <div><label>Buying tax (%)</label><input type="number" id="c-buyTax" value="2.5" min="0" step="0.1" oninput="cCalc()"><p class="hint">On each material purchase</p></div>
+      <div><label>Selling tax (%)</label><input type="number" id="c-sellTax" value="8" min="0" step="0.1" oninput="cCalc()"><p class="hint">On sale revenue</p></div>
+      <div><label>Setup fee (%)</label><input type="number" id="c-setupFee" value="2.5" min="0" step="0.1" oninput="cCalc()"><p class="hint">On sale revenue</p></div>
+      <div><label>Crafting station fee (%)</label><input type="number" id="c-craftFee" value="0" min="0" step="0.1" oninput="cCalc()"><p class="hint">City / island usage fee</p></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <p class="card-title">Craft return rate <span class="badge badge-gold">Albion mechanic</span></p>
+    <p style="font-size:12px;color:var(--text2);margin-bottom:14px;">Albion returns some materials back after crafting. This saves silver — but <strong style="color:var(--text)">your material quantities to buy stay the same</strong>. The saving is shown separately below.</p>
+    <div class="grid g2">
+      <div>
+        <label>Return rate (%)</label>
+        <div class="return-row">
+          <input type="range" id="c-returnSlider" min="0" max="100" value="47.9" step="0.1" oninput="cSyncReturn('slider')">
+          <span class="return-val" id="c-returnDisplay">47.9%</span>
+        </div>
+        <p class="hint">Base: 47.9% — with focus: up to 92%</p>
+      </div>
+      <div>
+        <label>Return rate (manual %)</label>
+        <input type="number" id="c-returnInput" value="47.9" min="0" max="100" step="0.1" oninput="cSyncReturn('input')">
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <p class="card-title">Materials per craft</p>
+    <div id="c-matsList"></div>
+    <div class="add-mat-wrap"><button class="btn btn-gold" onclick="cAddMat()">+ Add material</button></div>
+  </div>
+
+  <div class="breakdown">
+    <div class="card" style="margin-bottom:0">
+      <p class="card-title">Cost per craft</p>
+      <table><thead><tr><th>Material</th><th>Qty to buy</th><th>Base</th><th>Tax</th><th>Total</th></tr></thead>
+      <tbody id="c-perCraftBody"></tbody></table>
+    </div>
+    <div class="card" style="margin-bottom:0">
+      <p class="card-title">Total materials to buy</p>
+      <table><thead><tr><th>Material</th><th>Total qty</th><th>Base</th><th>With tax</th></tr></thead>
+      <tbody id="c-totalMatsBody"></tbody></table>
+    </div>
+  </div>
+
+  <div class="card">
+    <p class="card-title">Key metrics</p>
+    <div class="grid g-sum">
+      <div class="metric metric-highlight"><p class="metric-label">Cost per craft</p><p class="metric-val" id="c-m-cpc">—</p><p class="metric-sub">after return savings</p></div>
+      <div class="metric metric-breakeven"><p class="metric-label">Break-even price</p><p class="metric-val" id="c-m-bep">—</p><p class="metric-sub">min. sell to not lose</p></div>
+      <div class="metric" style="background:var(--green-bg);border-color:rgba(76,175,125,0.2)"><p class="metric-label" style="color:var(--green)">Return savings</p><p class="metric-val glow-gold" id="c-m-savings">—</p><p class="metric-sub">silver saved per craft</p></div>
+      <div class="metric"><p class="metric-label">Total cost</p><p class="metric-val" id="c-s-cost" style="color:var(--red)">—</p></div>
+      <div class="metric"><p class="metric-label">ROI</p><p class="metric-val" id="c-m-roi">—</p><p class="metric-sub">profit ÷ total cost</p></div>
+      <div class="metric"><p class="metric-label">Crafting fee cost</p><p class="metric-val" id="c-m-cfee" style="color:var(--orange)">—</p></div>
+    </div>
+  </div>
+
+  <!-- PRICE SUGGESTIONS -->
+  <div class="card">
+    <p class="card-title">Price suggestions <span class="badge badge-gold">Custom targets</span></p>
+    <p style="font-size:12px;color:var(--text2);margin-bottom:14px;">Set your target profit % for each tier — the suggested sell price is calculated automatically to hit that margin after all taxes.</p>
+    <div class="g-suggest grid" id="c-suggestions">
+      <!-- rendered by JS -->
+    </div>
+  </div>
+
+  <div class="card">
+    <p class="card-title">Selling fees breakdown</p>
+    <div style="margin-bottom:12px;">
+      <label>Sell price per item (silver) <span style="font-weight:400;color:var(--text3);">— for fees & summary below</span></label>
+      <input type="number" id="c-sellPrice" value="0" min="0" oninput="cCalc()">
+    </div>
+    <table>
+      <thead><tr><th>Fee</th><th>Rate</th><th>Amount</th></tr></thead>
+      <tbody>
+        <tr><td>Gross revenue</td><td>—</td><td id="c-sf-rev">—</td></tr>
+        <tr><td>Selling tax</td><td id="c-sf-strate" class="tax-cell">—</td><td id="c-sf-stamt" class="tax-cell">—</td></tr>
+        <tr><td>Setup fee</td><td id="c-sf-sfrate" class="tax-cell">—</td><td id="c-sf-sfamt" class="tax-cell">—</td></tr>
+        <tr><td>Crafting fee</td><td id="c-sf-cfrate" class="tax-cell">—</td><td id="c-sf-cfamt" class="tax-cell">—</td></tr>
+        <tr><td>Total fees</td><td id="c-sf-trate" class="tax-cell">—</td><td id="c-sf-tamt" class="tax-cell">—</td></tr>
+        <tr class="total-row"><td colspan="2">Net revenue</td><td id="c-sf-net" style="color:var(--text)!important">—</td></tr>
+      </tbody>
+    </table>
+    <div class="grid g-sum" style="margin-top:14px;">
+      <div class="metric"><p class="metric-label">Net revenue</p><p class="metric-val" id="c-s-net">—</p></div>
+      <div class="metric"><p class="metric-label">Profit / Loss</p><p class="metric-val" id="c-s-profit">—</p></div>
+      <div class="metric"><p class="metric-label">Margin</p><p class="metric-val" id="c-s-margin">—</p></div>
+    </div>
+  </div>
+
+</div>
+</main>
+
+<script>
+function sv(n){return Math.round(n).toLocaleString()+' s';}
+function pct(n){return (+n).toFixed(1)+'%';}
+function g(id){return document.getElementById(id);}
+function fv(id){return parseFloat(g(id).value)||0;}
+function iv(id){return parseInt(g(id).value)||1;}
+
+// Shared state for suggestion target %
+const uTargets=[15,25,40];
+const cTargets=[15,25,40];
+
+function switchTab(name,btn){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>{t.classList.remove('active');t.setAttribute('aria-selected','false');});
+  g('panel-'+name).classList.add('active');
+  btn.classList.add('active');btn.setAttribute('aria-selected','true');
+}
+
+function profitColor(el,profit){
+  el.style.transition='color 0.3s,text-shadow 0.3s';
+  if(profit>0){el.className='metric-val glow-green';}
+  else if(profit<0){el.className='metric-val glow-red';}
+  else{el.className='metric-val';el.style.color='';}
+}
+
+// sellRate = combined sell+setup+extra fees as fraction
+// suggestedPrice = costPerItem / (1 - sellRate) * (1 + targetProfit/100)
+// We want: net = gross*(1-sellRate) = cost*(1+roi) => gross = cost*(1+roi)/(1-sellRate)
+function suggestedPrice(costPerItem, sellRate, targetROI){
+  if(sellRate>=1) return 0;
+  // target ROI on cost: profit = cost * targetROI/100
+  // net = cost + profit = cost*(1+targetROI/100)
+  // gross = net / (1-sellRate)
+  return costPerItem * (1 + targetROI/100) / (1 - sellRate);
+}
+
+const TIER_META=[
+  {key:'low', label:'Tier 1', color:'#64b5f6', borderColor:'rgba(100,181,246,0.25)', bgColor:'rgba(100,181,246,0.05)'},
+  {key:'mid', label:'Tier 2', color:'var(--gold2)', borderColor:'rgba(200,168,75,0.25)', bgColor:'rgba(200,168,75,0.05)'},
+  {key:'high',label:'Tier 3', color:'var(--green)', borderColor:'rgba(76,175,125,0.25)', bgColor:'rgba(76,175,125,0.05)'},
+];
+
+function renderSuggestions(pfx, targets){
+  const container=g(pfx+'suggestions');
+  container.innerHTML=TIER_META.map((t,i)=>`
+    <div class="suggest-card" id="${pfx}sc-${t.key}" style="border-color:${t.borderColor};background:${t.bgColor};">
+      <div class="suggest-header">
+        <span class="suggest-tier" style="color:${t.color};">${t.label}</span>
+        <div style="display:flex;align-items:center;gap:5px;">
+          <input class="suggest-tier-input" type="number" id="${pfx}st-${t.key}" value="${targets[i]}" min="0" max="500" step="1"
+            style="color:${t.color};border-color:${t.borderColor};"
+            oninput="${pfx==='u-'?'uCalc':'cCalc'}()">
+          <span style="font-size:12px;color:${t.color};font-weight:600;">% ROI</span>
+        </div>
+      </div>
+      <p style="font-size:11px;color:var(--text3);margin-bottom:6px;">Suggested sell price</p>
+      <p class="suggest-price" id="${pfx}sp-${t.key}" style="color:${t.color};">—</p>
+      <p class="suggest-profit" id="${pfx}spr-${t.key}" style="color:var(--text2);">—</p>
+      <p class="suggest-roi" id="${pfx}sroi-${t.key}">—</p>
+      <p class="suggest-desc" id="${pfx}sdesc-${t.key}">—</p>
+    </div>
+  `).join('');
+}
+
+function updateSuggestions(pfx, costPerItem, num, sellRate, targets){
+  TIER_META.forEach((t,i)=>{
+    const roi=parseFloat(g(pfx+'st-'+t.key).value)||0;
+    const sp=suggestedPrice(costPerItem, sellRate, roi);
+    const gross=sp*num;
+    const net=gross*(1-sellRate);
+    const profit=net-costPerItem*num;
+    g(pfx+'sp-'+t.key).textContent=sp>0?sv(Math.ceil(sp)):'Set taxes first';
+    g(pfx+'spr-'+t.key).textContent=sp>0?`Profit: +${sv(Math.round(profit))} total`:'—';
+    g(pfx+'sroi-'+t.key).textContent=sp>0?`ROI: +${roi}%  ·  Margin: ${net>0?((profit/net)*100).toFixed(1):'—'}%`:'—';
+    g(pfx+'sdesc-'+t.key).textContent=sp>0?`For ${num} item${num>1?'s':''}: sell each at ${sv(Math.ceil(sp))}`:'—';
+  });
+}
+
+function sellFeesBlock(pfx,gross,sellT,setupT,stPct,sfPct,hasSell,extraFee,extraPct){
+  const stAmt=gross*sellT,sfAmt=gross*setupT,cfAmt=gross*extraFee;
+  const total=stAmt+sfAmt+cfAmt,net=gross-total;
+  g(pfx+'sf-rev').textContent=hasSell?sv(gross):'—';
+  g(pfx+'sf-strate').textContent=hasSell?pct(stPct):'—';
+  g(pfx+'sf-stamt').textContent=hasSell?'-'+sv(stAmt):'—';
+  g(pfx+'sf-sfrate').textContent=hasSell?pct(sfPct):'—';
+  g(pfx+'sf-sfamt').textContent=hasSell?'-'+sv(sfAmt):'—';
+  if(g(pfx+'sf-cfrate')){
+    g(pfx+'sf-cfrate').textContent=hasSell?pct(extraPct):'—';
+    g(pfx+'sf-cfamt').textContent=hasSell?'-'+sv(cfAmt):'—';
+  }
+  g(pfx+'sf-trate').textContent=hasSell?pct(stPct+sfPct+extraPct):'—';
+  g(pfx+'sf-tamt').textContent=hasSell?'-'+sv(total):'—';
+  g(pfx+'sf-net').textContent=hasSell?sv(net):'—';
+  return{net,total};
+}
+
+// ── UPGRADE ──────────────────────────────────────────
+const U_PRESETS={head:96,boots:96,cape:96,offhand:96,bag:192,chest:192,weapon:288};
+
+function uOnItemType(){
+  const t=g('u-itemType').value;
+  if(t&&U_PRESETS[t]){
+    g('u-runesQty').value=U_PRESETS[t];
+    g('u-soulsQty').value=U_PRESETS[t];
+    g('u-runesHint').textContent='Fixed for '+t;
+    g('u-soulsHint').textContent='Fixed for '+t;
+  }else{
+    g('u-runesHint').textContent='Custom value';
+    g('u-soulsHint').textContent='Custom value';
+  }
+  uCalc();
+}
+
+function uCalc(){
+  const num=iv('u-num'),itemBase=fv('u-buyPrice'),sell=fv('u-sellPrice');
+  const buyT=fv('u-buyTax')/100,sellT=fv('u-sellTax')/100,setupT=fv('u-setupFee')/100;
+  const stPct=fv('u-sellTax'),sfPct=fv('u-setupFee');
+  const rN=fv('u-runesQty'),rP=fv('u-runePrice');
+  const sN=fv('u-soulsQty'),sP=fv('u-soulPrice');
+  const rlN=fv('u-relicsQty'),rlP=fv('u-relicPrice');
+
+  const mats=[
+    {label:'T4.0 item',base:itemBase,qty:num},
+    {label:`Runes (${rN}×${rP})`,base:rN*rP,qty:rN*num},
+    {label:`Souls (${sN}×${sP})`,base:sN*sP,qty:sN*num},
+  ];
+  if(rlN>0||rlP>0) mats.push({label:`Relics (${rlN}×${rlP})`,base:rlN*rlP,qty:rlN*num});
+
+  let gBase=0,gTax=0,pi='',tm='';
+  mats.forEach(m=>{
+    const tax=m.base*buyT,total=m.base+tax;
+    pi+=`<tr><td>${m.label}</td><td>${sv(m.base)}</td><td class="tax-cell">+${sv(tax)}</td><td>${sv(total)}</td></tr>`;
+    tm+=`<tr><td>${m.label.split('(')[0].trim()}</td><td>${m.qty.toLocaleString()}</td><td>${sv(m.base*num)}</td><td>${sv(total*num)}</td></tr>`;
+    gBase+=m.base*num;gTax+=tax*num;
+  });
+  const grandCost=gBase+gTax,cpi=grandCost/num;
+  pi+=`<tr class="total-row"><td colspan="3">Total per item</td><td>${sv(cpi)}</td></tr>`;
+  tm+=`<tr class="total-row"><td colspan="2">Total buying tax</td><td colspan="2" class="tax-cell" style="text-align:right">${sv(gTax)}</td></tr>`;
+  g('u-perItemBody').innerHTML=pi;
+  g('u-totalMatsBody').innerHTML=tm;
+
+  const sellRate=sellT+setupT;
+  const bep=sellRate<1?cpi/(1-sellRate):0;
+  g('u-m-cpi').textContent=sv(cpi);
+  g('u-m-bep').textContent=sv(Math.ceil(bep));
+  g('u-s-cost').textContent=sv(grandCost);
+
+  const hasSell=sell>0,gross=sell*num;
+  const{net}=sellFeesBlock('u-',gross,sellT,setupT,stPct,sfPct,hasSell,0,0);
+  const profit=net-grandCost;
+  const roi=grandCost>0?(profit/grandCost*100).toFixed(1):null;
+  const margin=net>0?(profit/net*100).toFixed(1):null;
+
+  const roiEl=g('u-m-roi');
+  if(hasSell&&roi!==null){roiEl.textContent=roi+'%';roiEl.className='metric-val'+(+roi>0?' glow-green':+roi<0?' glow-red':'');}
+  else{roiEl.textContent='—';roiEl.className='metric-val';roiEl.style.color='';}
+
+  const pe=g('u-s-profit'),me=g('u-s-margin');
+  if(hasSell){
+    pe.textContent=(profit>=0?'+':'')+Math.round(profit).toLocaleString()+' s';
+    profitColor(pe,profit);
+    me.textContent=(margin||'0')+'%';
+    me.className=+margin>0?'metric-val glow-green':+margin<0?'metric-val glow-red':'metric-val';
+  }else{
+    pe.textContent='Enter sell price';pe.className='metric-val';pe.style.color='var(--text3)';
+    me.textContent='—';me.className='metric-val';me.style.color='';
+  }
+
+  updateSuggestions('u-',cpi,num,sellRate,uTargets);
+}
+
+// ── CRAFTING ─────────────────────────────────────────
+let cMats=[{name:'Material 1',qty:1,price:0},{name:'Material 2',qty:1,price:0}];
+
+function cSyncReturn(src){
+  if(src==='slider'){
+    const v=g('c-returnSlider').value;
+    g('c-returnInput').value=v;
+    g('c-returnDisplay').textContent=parseFloat(v).toFixed(1)+'%';
+  }else{
+    const v=Math.min(100,Math.max(0,fv('c-returnInput')));
+    g('c-returnSlider').value=v;
+    g('c-returnDisplay').textContent=v.toFixed(1)+'%';
+  }
+  cCalc();
+}
+
+function cRender(){
+  g('c-matsList').innerHTML=cMats.map((m,i)=>`
+    <div class="mat-row">
+      <div><label>Name</label><input type="text" value="${m.name}" oninput="cUpd(${i},'name',this.value)"></div>
+      <div><label>Qty to buy</label><input type="number" value="${m.qty}" min="0" oninput="cUpd(${i},'qty',+this.value)"></div>
+      <div><label>Price each (silver)</label><input type="number" value="${m.price}" min="0" oninput="cUpd(${i},'price',+this.value)"></div>
+      <div style="padding-bottom:2px">${cMats.length>1?`<button class="btn btn-danger" onclick="cRmv(${i})" aria-label="Remove">✕</button>`:'<div style="width:36px"></div>'}</div>
+    </div>`).join('');
+  cCalc();
+}
+
+function cUpd(i,k,v){cMats[i][k]=v;cCalc();}
+function cAddMat(){cMats.push({name:'Material '+(cMats.length+1),qty:1,price:0});cRender();}
+function cRmv(i){cMats.splice(i,1);cRender();}
+
+function cCalc(){
+  const num=iv('c-num'),sell=fv('c-sellPrice');
+  const buyT=fv('c-buyTax')/100,sellT=fv('c-sellTax')/100,setupT=fv('c-setupFee')/100;
+  const craftFee=fv('c-craftFee')/100,craftFeePct=fv('c-craftFee');
+  const stPct=fv('c-sellTax'),sfPct=fv('c-setupFee');
+  const returnRate=Math.min(100,Math.max(0,fv('c-returnInput')))/100;
+
+  let gBase=0,gTax=0,savingsTotal=0,pc='',tm='';
+  cMats.forEach(m=>{
+    const qty=m.qty||0,price=m.price||0;
+    const fullBase=qty*price;                      // what you pay to buy (qty unchanged)
+    const fullTax=fullBase*buyT;
+    const fullCost=fullBase+fullTax;
+    const returnedVal=fullBase*returnRate;          // silver value returned
+    const netCost=fullCost-returnedVal;             // effective cost after return
+    const netTax=fullTax;
+    savingsTotal+=returnedVal*num;
+
+    pc+=`<tr><td>${m.name}</td><td>${qty.toLocaleString()}</td><td>${sv(fullBase)}</td><td class="tax-cell">+${sv(fullTax)}</td><td>${sv(netCost)}</td></tr>`;
+    tm+=`<tr><td>${m.name}</td><td>${(qty*num).toLocaleString()}</td><td>${sv(fullBase*num)}</td><td>${sv(netCost*num)}</td></tr>`;
+    gBase+=netCost*num;gTax+=fullTax*num;
+  });
+
+  const matCost=gBase;
+  const cfCost=matCost*craftFee;
+  const grandCost=matCost+cfCost;
+  const cpc=grandCost/num;
+
+  pc+=`<tr class="total-row"><td colspan="4">Total per craft (net after return)</td><td>${sv(cpc)}</td></tr>`;
+  tm+=`<tr class="total-row"><td colspan="2">Return savings</td><td colspan="2" class="tax-cell" style="text-align:right;color:var(--green)!important">-${sv(savingsTotal)}</td></tr>`;
+  g('c-perCraftBody').innerHTML=pc;
+  g('c-totalMatsBody').innerHTML=tm;
+
+  const sellRate=sellT+setupT+craftFee;
+  const bep=sellRate<1?cpc/(1-sellRate):0;
+
+  g('c-m-cpc').textContent=sv(cpc);
+  g('c-m-bep').textContent=sv(Math.ceil(bep));
+  g('c-m-savings').textContent=returnRate>0?sv(savingsTotal/num)+' /craft':'—';
+  g('c-s-cost').textContent=sv(grandCost);
+  g('c-m-cfee').textContent=cfCost>0?sv(cfCost):'—';
+
+  const hasSell=sell>0,gross=sell*num;
+  const{net}=sellFeesBlock('c-',gross,sellT,setupT,stPct,sfPct,hasSell,craftFee,craftFeePct);
+  const profit=net-grandCost;
+  const roi=grandCost>0?(profit/grandCost*100).toFixed(1):null;
+  const margin=net>0?(profit/net*100).toFixed(1):null;
+
+  const roiEl=g('c-m-roi');
+  if(hasSell&&roi!==null){roiEl.textContent=roi+'%';roiEl.className='metric-val'+(+roi>0?' glow-green':+roi<0?' glow-red':'');}
+  else{roiEl.textContent='—';roiEl.className='metric-val';roiEl.style.color='';}
+
+  const pe=g('c-s-profit'),me=g('c-s-margin'),ne=g('c-s-net');
+  ne.textContent=hasSell?sv(net):'—';
+  if(hasSell){
+    pe.textContent=(profit>=0?'+':'')+Math.round(profit).toLocaleString()+' s';
+    profitColor(pe,profit);
+    me.textContent=(margin||'0')+'%';
+    me.className=+margin>0?'metric-val glow-green':+margin<0?'metric-val glow-red':'metric-val';
+  }else{
+    pe.textContent='Enter sell price';pe.className='metric-val';pe.style.color='var(--text3)';
+    me.textContent='—';me.className='metric-val';me.style.color='';
+  }
+
+  updateSuggestions('c-',cpc,num,sellRate,cTargets);
+}
+
+// INIT
+renderSuggestions('u-',uTargets);
+renderSuggestions('c-',cTargets);
+uOnItemType();
+cRender();
+</script>
+</body>
+</html>
