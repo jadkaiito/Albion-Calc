@@ -1,640 +1,2439 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Albion Calculators</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-:root{
-  --bg:#0e0e10;--bg2:#17171a;--bg3:#1f1f24;--bg4:#27272d;
-  --border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.12);
-  --text:#f0efe8;--text2:#9b9a94;--text3:#5a5a56;
-  --gold:#c8a84b;--gold2:#e8c86a;--gold-bg:rgba(200,168,75,0.10);--gold-glow:rgba(200,168,75,0.18);
-  --red:#e05c4a;--red-bg:rgba(224,92,74,0.10);
-  --green:#4caf7d;--green-bg:rgba(76,175,125,0.10);
-  --orange:#e09a4a;
-  --blue:#5b9cf6;--blue-bg:rgba(91,156,246,0.10);
-  --radius:12px;--radius-sm:8px;
-}
-body{font-family:'Inter',-apple-system,sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.6;min-height:100vh;background-image:radial-gradient(ellipse 80% 40% at 50% -10%,rgba(200,168,75,0.07) 0%,transparent 70%);}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Albion Calculators</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        :root {
+            --bg: #0e0e10;
+            --bg2: #17171a;
+            --bg3: #1f1f24;
+            --bg4: #27272d;
+            --border: rgba(255, 255, 255, 0.07);
+            --border2: rgba(255, 255, 255, 0.12);
+            --text: #f0efe8;
+            --text2: #9b9a94;
+            --text3: #5a5a56;
+            --gold: #c8a84b;
+            --gold2: #e8c86a;
+            --gold-bg: rgba(200, 168, 75, 0.10);
+            --gold-glow: rgba(200, 168, 75, 0.18);
+            --red: #e05c4a;
+            --red-bg: rgba(224, 92, 74, 0.10);
+            --green: #4caf7d;
+            --green-bg: rgba(76, 175, 125, 0.10);
+            --orange: #e09a4a;
+            --blue: #5b9cf6;
+            --blue-bg: rgba(91, 156, 246, 0.10);
+            --radius: 12px;
+            --radius-sm: 8px;
+        }
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            font-size: 14px;
+            line-height: 1.6;
+            min-height: 100vh;
+            background-image: radial-gradient(ellipse 80% 40% at 50% -10%, rgba(200, 168, 75, 0.07) 0%, transparent 70%);
+        }
 
-header{background:rgba(14,14,16,0.85);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:0.5px solid var(--border2);padding:0 28px;position:sticky;top:0;z-index:20;}
-.header-inner{max-width:980px;margin:0 auto;display:flex;align-items:stretch;}
-.logo{display:flex;align-items:center;gap:10px;padding:14px 28px 14px 0;border-right:0.5px solid var(--border);margin-right:6px;white-space:nowrap;}
-.logo-icon{width:28px;height:28px;background:linear-gradient(135deg,var(--gold),#a07830);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:15px;box-shadow:0 0 12px rgba(200,168,75,0.3);}
-.logo-text{font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:700;letter-spacing:-0.02em;}
-.logo-text span{color:var(--gold);}
-.tabs{display:flex;align-items:stretch;padding:0 4px;gap:2px;}
-.tab{display:flex;align-items:center;gap:7px;background:none;border:none;cursor:pointer;font-size:13px;font-weight:500;font-family:'Inter',sans-serif;color:var(--text3);padding:0 18px;position:relative;transition:color 0.2s;white-space:nowrap;}
-.tab:hover{color:var(--text2);}
-.tab.active{color:var(--gold2);}
-.tab.active::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:2px 2px 0 0;box-shadow:0 0 8px var(--gold-glow);}
-.tab-dot{width:6px;height:6px;border-radius:50%;background:var(--bg4);transition:background 0.2s,box-shadow 0.2s;}
-.tab.active .tab-dot{background:var(--gold);box-shadow:0 0 6px var(--gold);}
+        header {
+            background: rgba(14, 14, 16, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 0.5px solid var(--border2);
+            padding: 0 28px;
+            position: sticky;
+            top: 0;
+            z-index: 20;
+        }
+        .header-inner {
+            max-width: 980px;
+            margin: 0 auto;
+            display: flex;
+            align-items: stretch;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 28px 14px 0;
+            border-right: 0.5px solid var(--border);
+            margin-right: 6px;
+            white-space: nowrap;
+        }
+        .logo-icon {
+            width: 28px;
+            height: 28px;
+            background: linear-gradient(135deg, var(--gold), #a07830);
+            border-radius: 7px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            box-shadow: 0 0 12px rgba(200, 168, 75, 0.3);
+        }
+        .logo-text {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+        .logo-text span {
+            color: var(--gold);
+        }
+        .tabs {
+            display: flex;
+            align-items: stretch;
+            padding: 0 4px;
+            gap: 2px;
+        }
+        .tab {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+            font-family: 'Inter', sans-serif;
+            color: var(--text3);
+            padding: 0 18px;
+            position: relative;
+            transition: color 0.2s;
+            white-space: nowrap;
+        }
+        .tab:hover {
+            color: var(--text2);
+        }
+        .tab.active {
+            color: var(--gold2);
+        }
+        .tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--gold), var(--gold2));
+            border-radius: 2px 2px 0 0;
+            box-shadow: 0 0 8px var(--gold-glow);
+        }
+        .tab-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--bg4);
+            transition: background 0.2s, box-shadow 0.2s;
+        }
+        .tab.active .tab-dot {
+            background: var(--gold);
+            box-shadow: 0 0 6px var(--gold);
+        }
 
-main{max-width:980px;margin:0 auto;padding:28px 28px 80px;}
-.panel{display:none;animation:fadeIn 0.2s ease;}
-.panel.active{display:block;}
-@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+        main {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 28px 28px 80px;
+        }
+        .panel {
+            display: none;
+            animation: fadeIn 0.2s ease;
+        }
+        .panel.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(4px)
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
 
-.card{background:var(--bg2);border:0.5px solid var(--border2);border-radius:var(--radius);padding:20px;margin-bottom:14px;transition:border-color 0.2s;}
-.card:hover{border-color:rgba(255,255,255,0.16);}
-.card-title{font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:0.09em;margin-bottom:16px;display:flex;align-items:center;gap:8px;}
-.card-title::before{content:'';display:inline-block;width:3px;height:12px;background:var(--gold);border-radius:2px;box-shadow:0 0 6px var(--gold-glow);}
+        .card {
+            background: var(--bg2);
+            border: 0.5px solid var(--border2);
+            border-radius: var(--radius);
+            padding: 20px;
+            margin-bottom: 14px;
+            transition: border-color 0.2s;
+        }
+        .card:hover {
+            border-color: rgba(255, 255, 255, 0.16);
+        }
+        .card-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text3);
+            text-transform: uppercase;
+            letter-spacing: 0.09em;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .card-title::before {
+            content: '';
+            display: inline-block;
+            width: 3px;
+            height: 12px;
+            background: var(--gold);
+            border-radius: 2px;
+            box-shadow: 0 0 6px var(--gold-glow);
+        }
 
-.grid{display:grid;gap:10px;}
-.g2{grid-template-columns:repeat(auto-fit,minmax(160px,1fr));}
-.g3{grid-template-columns:repeat(auto-fit,minmax(140px,1fr));}
-.g-sum{grid-template-columns:repeat(auto-fit,minmax(115px,1fr));}
-.g-suggest{grid-template-columns:1fr 1fr 1fr;gap:12px;}
+        .grid {
+            display: grid;
+            gap: 10px;
+        }
+        .g2 {
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        }
+        .g3 {
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+        }
+        .g-sum {
+            grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+        }
 
-label{font-size:12px;color:var(--text2);display:block;margin-bottom:5px;font-weight:500;}
-.hint{font-size:11px;color:var(--text3);margin-top:4px;}
+        label {
+            font-size: 12px;
+            color: var(--text2);
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        .hint {
+            font-size: 11px;
+            color: var(--text3);
+            margin-top: 4px;
+        }
 
-input[type=text],input[type=number],select{width:100%;padding:8px 11px;background:var(--bg3);border:0.5px solid var(--border2);border-radius:var(--radius-sm);font-size:14px;font-family:'Inter',sans-serif;color:var(--text);outline:none;transition:border-color 0.15s,box-shadow 0.15s,background 0.15s;}
-input:hover,select:hover{border-color:rgba(255,255,255,0.18);background:var(--bg4);}
-input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-glow);background:var(--bg4);}
-select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239b9a94' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;padding-right:30px;cursor:pointer;}
-select option{background:var(--bg3);}
+        input[type=text],
+        input[type=number],
+        select {
+            width: 100%;
+            padding: 8px 11px;
+            background: var(--bg3);
+            border: 0.5px solid var(--border2);
+            border-radius: var(--radius-sm);
+            font-size: 14px;
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            outline: none;
+            transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+        }
+        input:hover,
+        select:hover {
+            border-color: rgba(255, 255, 255, 0.18);
+            background: var(--bg4);
+        }
+        input:focus,
+        select:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px var(--gold-glow);
+            background: var(--bg4);
+        }
+        select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239b9a94' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 10px center;
+            padding-right: 30px;
+            cursor: pointer;
+        }
+        select option {
+            background: var(--bg3);
+        }
 
-input[type=range]{-webkit-appearance:none;width:100%;height:4px;background:var(--bg4);border-radius:2px;border:none;outline:none;padding:0;}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--gold);cursor:pointer;box-shadow:0 0 6px var(--gold-glow);}
-input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--gold);cursor:pointer;border:none;}
+        input[type=range] {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 4px;
+            background: var(--bg4);
+            border-radius: 2px;
+            border: none;
+            outline: none;
+            padding: 0;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--gold);
+            cursor: pointer;
+            box-shadow: 0 0 6px var(--gold-glow);
+        }
+        input[type=range]::-moz-range-thumb {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--gold);
+            cursor: pointer;
+            border: none;
+        }
 
-.breakdown{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;}
-table{width:100%;border-collapse:collapse;font-size:13px;}
-th{text-align:left;font-size:11px;font-weight:500;color:var(--text3);padding-bottom:9px;border-bottom:0.5px solid var(--border2);letter-spacing:0.03em;}
-th:not(:first-child){text-align:right;}
-td{padding:7px 0;color:var(--text2);border-bottom:0.5px solid var(--border);}
-td:not(:first-child){text-align:right;color:var(--text);}
-tr:last-child td{border-bottom:none;}
-.total-row td{padding-top:10px;border-top:0.5px solid var(--border2);border-bottom:none;color:var(--text);font-weight:600;}
-.total-row td:last-child{color:var(--red)!important;}
-.tax-cell{color:var(--orange)!important;}
+        .breakdown {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-bottom: 14px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+        th {
+            text-align: left;
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--text3);
+            padding-bottom: 9px;
+            border-bottom: 0.5px solid var(--border2);
+            letter-spacing: 0.03em;
+        }
+        th:not(:first-child) {
+            text-align: right;
+        }
+        td {
+            padding: 7px 0;
+            color: var(--text2);
+            border-bottom: 0.5px solid var(--border);
+        }
+        td:not(:first-child) {
+            text-align: right;
+            color: var(--text);
+        }
+        tr:last-child td {
+            border-bottom: none;
+        }
+        .total-row td {
+            padding-top: 10px;
+            border-top: 0.5px solid var(--border2);
+            border-bottom: none;
+            color: var(--text);
+            font-weight: 600;
+        }
+        .total-row td:last-child {
+            color: var(--red) !important;
+        }
+        .tax-cell {
+            color: var(--orange) !important;
+        }
 
-.metric{background:var(--bg3);border:0.5px solid var(--border);border-radius:var(--radius-sm);padding:14px 16px;transition:border-color 0.2s,background 0.2s;}
-.metric:hover{border-color:var(--border2);background:var(--bg4);}
-.metric-label{font-size:11px;color:var(--text3);margin-bottom:5px;font-weight:500;text-transform:uppercase;letter-spacing:0.05em;}
-.metric-val{font-family:'Space Grotesk',sans-serif;font-size:19px;font-weight:600;color:var(--text);line-height:1.2;transition:color 0.3s,text-shadow 0.3s;}
-.metric-sub{font-size:11px;color:var(--text3);margin-top:3px;}
-.metric-highlight{background:var(--gold-bg);border-color:rgba(200,168,75,0.25);}
-.metric-highlight .metric-label{color:var(--gold);}
-.metric-highlight .metric-val{color:var(--gold2);}
-.metric-breakeven{background:var(--blue-bg);border-color:rgba(91,156,246,0.25);}
-.metric-breakeven .metric-label{color:var(--blue);}
-.metric-breakeven .metric-val{color:var(--blue);}
+        .metric {
+            background: var(--bg3);
+            border: 0.5px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 14px 16px;
+            transition: border-color 0.2s, background 0.2s;
+        }
+        .metric:hover {
+            border-color: var(--border2);
+            background: var(--bg4);
+        }
+        .metric-label {
+            font-size: 11px;
+            color: var(--text3);
+            margin-bottom: 5px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .metric-val {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 19px;
+            font-weight: 600;
+            color: var(--text);
+            line-height: 1.2;
+            transition: color 0.3s, text-shadow 0.3s;
+        }
+        .metric-sub {
+            font-size: 11px;
+            color: var(--text3);
+            margin-top: 3px;
+        }
+        .metric-highlight {
+            background: var(--gold-bg);
+            border-color: rgba(200, 168, 75, 0.25);
+        }
+        .metric-highlight .metric-label {
+            color: var(--gold);
+        }
+        .metric-highlight .metric-val {
+            color: var(--gold2);
+        }
+        .metric-breakeven {
+            background: var(--blue-bg);
+            border-color: rgba(91, 156, 246, 0.25);
+        }
+        .metric-breakeven .metric-label {
+            color: var(--blue);
+        }
+        .metric-breakeven .metric-val {
+            color: var(--blue);
+        }
 
-/* PRICE SUGGESTION CARDS */
-.suggest-card{background:var(--bg3);border:0.5px solid var(--border);border-radius:var(--radius-sm);padding:16px;transition:border-color 0.2s,background 0.2s;}
-.suggest-card:hover{border-color:var(--border2);}
-.suggest-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
-.suggest-tier{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;}
-.suggest-tier-input{width:58px;padding:4px 8px;font-size:13px;font-family:'Space Grotesk',sans-serif;font-weight:600;text-align:center;background:var(--bg4);border:0.5px solid var(--border2);border-radius:6px;color:inherit;}
-.suggest-tier-input:focus{border-color:currentColor;box-shadow:none;background:var(--bg4);}
-.tier-low .suggest-tier{color:#64b5f6;}
-.tier-low{border-color:rgba(100,181,246,0.2);}
-.tier-mid .suggest-tier{color:var(--gold);}
-.tier-mid{border-color:rgba(200,168,75,0.2);}
-.tier-high .suggest-tier{color:var(--green);}
-.tier-high{border-color:rgba(76,175,125,0.2);}
-.suggest-price{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;margin:4px 0;}
-.suggest-profit{font-size:12px;margin-top:6px;}
-.suggest-roi{font-size:11px;color:var(--text3);margin-top:2px;}
-.suggest-desc{font-size:11px;color:var(--text3);margin-top:8px;padding-top:8px;border-top:0.5px solid var(--border);}
+        .mat-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr auto;
+            gap: 8px;
+            align-items: end;
+            background: var(--bg3);
+            border: 0.5px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 12px;
+            margin-bottom: 8px;
+            transition: border-color 0.2s;
+        }
+        .mat-row:hover {
+            border-color: var(--border2);
+        }
+        .mat-row:last-child {
+            margin-bottom: 0;
+        }
 
-.mat-row{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:8px;align-items:end;background:var(--bg3);border:0.5px solid var(--border);border-radius:var(--radius-sm);padding:12px;margin-bottom:8px;transition:border-color 0.2s;}
-.mat-row:hover{border-color:var(--border2);}
-.mat-row:last-child{margin-bottom:0;}
+        .return-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 6px;
+        }
+        .return-val {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--gold2);
+            white-space: nowrap;
+            min-width: 44px;
+        }
 
-.return-row{display:flex;align-items:center;gap:12px;margin-top:6px;}
-.return-val{font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:600;color:var(--gold2);white-space:nowrap;min-width:44px;}
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 7px 14px;
+            border: 0.5px solid var(--border2);
+            border-radius: var(--radius-sm);
+            background: var(--bg3);
+            color: var(--text2);
+            font-size: 12px;
+            font-weight: 500;
+            font-family: 'Inter', sans-serif;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .btn:hover {
+            background: var(--bg4);
+            color: var(--text);
+            border-color: rgba(255, 255, 255, 0.18);
+        }
+        .btn:active {
+            transform: scale(0.97);
+        }
+        .btn-gold {
+            border-color: rgba(200, 168, 75, 0.35);
+            color: var(--gold);
+        }
+        .btn-gold:hover {
+            background: var(--gold-bg);
+            color: var(--gold2);
+            border-color: var(--gold);
+        }
+        .btn-danger {
+            color: var(--red);
+            border-color: rgba(224, 92, 74, 0.25);
+        }
+        .btn-danger:hover {
+            background: var(--red-bg);
+            border-color: var(--red);
+        }
+        .add-mat-wrap {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 10px;
+            gap: 8px;
+        }
 
-.btn{display:inline-flex;align-items:center;gap:5px;padding:7px 14px;border:0.5px solid var(--border2);border-radius:var(--radius-sm);background:var(--bg3);color:var(--text2);font-size:12px;font-weight:500;font-family:'Inter',sans-serif;cursor:pointer;transition:all 0.15s;}
-.btn:hover{background:var(--bg4);color:var(--text);border-color:rgba(255,255,255,0.18);}
-.btn:active{transform:scale(0.97);}
-.btn-gold{border-color:rgba(200,168,75,0.35);color:var(--gold);}
-.btn-gold:hover{background:var(--gold-bg);color:var(--gold2);border-color:var(--gold);}
-.btn-danger{color:var(--red);border-color:rgba(224,92,74,0.25);}
-.btn-danger:hover{background:var(--red-bg);border-color:var(--red);}
-.add-mat-wrap{display:flex;justify-content:flex-end;margin-top:10px;}
+        .badge {
+            display: inline-block;
+            font-size: 10px;
+            font-weight: 600;
+            padding: 2px 7px;
+            border-radius: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            margin-left: 8px;
+            vertical-align: middle;
+        }
+        .badge-gold {
+            background: var(--gold-bg);
+            color: var(--gold);
+        }
+        .badge-blue {
+            background: var(--blue-bg);
+            color: var(--blue);
+        }
+        .badge-green {
+            background: var(--green-bg);
+            color: var(--green);
+        }
+        .badge-red {
+            background: var(--red-bg);
+            color: var(--red);
+        }
 
-.badge{display:inline-block;font-size:10px;font-weight:600;padding:2px 7px;border-radius:4px;text-transform:uppercase;letter-spacing:0.06em;margin-left:8px;vertical-align:middle;}
-.badge-gold{background:var(--gold-bg);color:var(--gold);}
-.badge-blue{background:var(--blue-bg);color:var(--blue);}
+        .glow-green {
+            color: var(--green) !important;
+            text-shadow: 0 0 12px rgba(76, 175, 125, 0.4);
+        }
+        .glow-red {
+            color: var(--red) !important;
+            text-shadow: 0 0 12px rgba(224, 92, 74, 0.4);
+        }
+        .glow-gold {
+            color: var(--gold2) !important;
+            text-shadow: 0 0 10px rgba(200, 168, 75, 0.35);
+        }
+        .glow-blue {
+            color: var(--blue) !important;
+            text-shadow: 0 0 10px rgba(91, 156, 246, 0.3);
+        }
 
-.glow-green{color:var(--green)!important;text-shadow:0 0 12px rgba(76,175,125,0.4);}
-.glow-red{color:var(--red)!important;text-shadow:0 0 12px rgba(224,92,74,0.4);}
-.glow-gold{color:var(--gold2)!important;text-shadow:0 0 10px rgba(200,168,75,0.35);}
+        @media(max-width:660px) {
+            .breakdown {
+                grid-template-columns: 1fr;
+            }
+            header {
+                padding: 0 16px;
+            }
+            main {
+                padding: 20px 16px 60px;
+            }
+            .logo-text {
+                display: none;
+            }
+            .mat-row {
+                grid-template-columns: 1fr 1fr;
+            }
+            .mat-row>div:last-child {
+                grid-column: span 2;
+                display: flex;
+                justify-content: flex-end;
+            }
+        }
 
-@media(max-width:660px){
-  .breakdown{grid-template-columns:1fr;}
-  .g-suggest{grid-template-columns:1fr;}
-  header{padding:0 16px;}
-  main{padding:20px 16px 60px;}
-  .logo-text{display:none;}
-}
-</style>
+        /* ── Crafting step nav ── */
+        .c-step-nav {
+            display: flex;
+            gap: 4px;
+            background: var(--bg3);
+            border: 0.5px solid var(--border2);
+            border-radius: var(--radius);
+            padding: 5px;
+            margin-bottom: 18px;
+            position: sticky;
+            top: 57px;
+            z-index: 10;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+        }
+        .c-step-btn {
+            flex: 1;
+            padding: 8px 10px;
+            border: none;
+            background: none;
+            border-radius: var(--radius-sm);
+            font-size: 12px;
+            font-weight: 500;
+            font-family: 'Inter', sans-serif;
+            color: var(--text3);
+            cursor: pointer;
+            transition: all 0.15s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            white-space: nowrap;
+        }
+        .c-step-btn:hover {
+            background: var(--bg4);
+            color: var(--text2);
+        }
+        .c-step-btn.c-active {
+            background: var(--gold-bg);
+            color: var(--gold2);
+            border: 0.5px solid rgba(200, 168, 75, 0.3);
+        }
+
+        /* ── Cost breakdown bar ── */
+        .cost-bar {
+            display: flex;
+            height: 10px;
+            border-radius: 5px;
+            overflow: hidden;
+            background: var(--bg4);
+        }
+        .cost-bar-seg {
+            height: 100%;
+            transition: width 0.4s;
+        }
+        .cost-legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 8px;
+        }
+        .cost-legend-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 11px;
+            color: var(--text2);
+        }
+        .cost-legend-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        /* ── Profit bar ── */
+        .profit-bar {
+            display: flex;
+            height: 12px;
+            border-radius: 6px;
+            overflow: hidden;
+            background: var(--bg4);
+            margin-top: 8px;
+        }
+
+        /* ── Section scroll targets ── */
+        .c-section {
+            scroll-margin-top: 110px;
+        }
+
+        /* ── Preset grid ── */
+        .preset-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+            gap: 8px;
+        }
+        .preset-card {
+            background: var(--bg3);
+            border: 0.5px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 11px 12px;
+            transition: border-color 0.2s, background 0.2s;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+        .preset-card:hover {
+            border-color: var(--border2);
+        }
+        .preset-card.p-active {
+            border-color: rgba(200, 168, 75, 0.45);
+            background: var(--gold-bg);
+            box-shadow: 0 0 0 1px rgba(200, 168, 75, 0.15);
+        }
+        .preset-card-name {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .preset-card.p-active .preset-card-name {
+            color: var(--gold2);
+        }
+        .preset-stat {
+            font-size: 10px;
+            background: var(--bg4);
+            border-radius: 4px;
+            padding: 2px 6px;
+            color: var(--text2);
+            white-space: nowrap;
+        }
+        .preset-actions {
+            display: flex;
+            gap: 3px;
+        }
+        .preset-actions .btn {
+            padding: 4px 7px;
+            font-size: 11px;
+            flex: 1;
+            justify-content: center;
+        }
+        .preset-actions .btn-load {
+            flex: 2;
+            color: var(--gold);
+            border-color: rgba(200, 168, 75, 0.3);
+        }
+        .preset-actions .btn-load:hover {
+            background: var(--gold-bg);
+        }
+        .preset-actions .btn-icon {
+            flex: none;
+            padding: 4px 7px;
+            font-size: 12px;
+        }
+        .preset-wrap {
+            max-height: 320px;
+            overflow-y: auto;
+            padding-right: 2px;
+        }
+        .preset-wrap::-webkit-scrollbar {
+            width: 3px;
+        }
+        .preset-wrap::-webkit-scrollbar-thumb {
+            background: var(--border2);
+            border-radius: 2px;
+        }
+        .preset-rename-input {
+            width: 100%;
+            background: var(--bg4);
+            border: 0.5px solid var(--gold);
+            border-radius: 4px;
+            padding: 3px 6px;
+            font-size: 12px;
+            font-weight: 600;
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            outline: none;
+            box-shadow: 0 0 0 2px var(--gold-glow);
+        }
+
+        /* ── Quick profit banner ── */
+        .quick-banner {
+            background: var(--bg3);
+            border: 0.5px solid var(--border2);
+            border-radius: var(--radius);
+            padding: 14px 20px;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            transition: border-color 0.3s, background 0.3s;
+        }
+        .quick-banner.positive {
+            border-color: rgba(76, 175, 125, 0.3);
+            background: rgba(76, 175, 125, 0.06);
+        }
+        .quick-banner.negative {
+            border-color: rgba(224, 92, 74, 0.3);
+            background: rgba(224, 92, 74, 0.06);
+        }
+        .quick-banner.neutral {
+            border-color: var(--border2);
+        }
+        .qb-label {
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--text3);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+        .qb-value {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 18px;
+            font-weight: 600;
+        }
+        .qb-status {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+        .qb-status-icon {
+            font-size: 20px;
+        }
+
+        /* ── Item lookup ── */
+        .item-lookup-wrap {
+            position: relative;
+        }
+        .item-lookup-wrap input {
+            width: 100%;
+            padding: 8px 11px;
+            background: var(--bg3);
+            border: 0.5px solid var(--border2);
+            border-radius: var(--radius-sm);
+            font-size: 14px;
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            outline: none;
+            transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+        }
+        .item-lookup-wrap input:focus {
+            border-color: var(--blue);
+            box-shadow: 0 0 0 3px rgba(91, 156, 246, 0.15);
+        }
+        .item-suggestions {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: var(--bg3);
+            border: 0.5px solid var(--border2);
+            border-radius: var(--radius-sm);
+            max-height: 200px;
+            overflow-y: auto;
+            z-index: 30;
+            display: none;
+            margin-top: 2px;
+        }
+        .item-suggestions.show {
+            display: block;
+        }
+        .item-suggestions .sug-item {
+            padding: 8px 12px;
+            cursor: pointer;
+            font-size: 13px;
+            color: var(--text2);
+            transition: background 0.15s, color 0.15s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .item-suggestions .sug-item:hover,
+        .item-suggestions .sug-item.active {
+            background: var(--bg4);
+            color: var(--text);
+        }
+        .item-suggestions .sug-item .sug-id {
+            color: var(--text3);
+            font-size: 11px;
+        }
+        .item-lookup-status {
+            font-size: 12px;
+            color: var(--text3);
+            margin-top: 6px;
+        }
+        .item-lookup-status.success {
+            color: var(--green);
+        }
+        .item-lookup-status.error {
+            color: var(--red);
+        }
+        .item-lookup-status.loading {
+            color: var(--gold);
+        }
+
+        /* ── History / Analyze ── */
+        .history-table-wrap {
+            max-height: 340px;
+            overflow-y: auto;
+        }
+        .history-table-wrap::-webkit-scrollbar {
+            width: 3px;
+        }
+        .history-table-wrap::-webkit-scrollbar-thumb {
+            background: var(--border2);
+            border-radius: 2px;
+        }
+        .history-empty {
+            font-size: 13px;
+            color: var(--text3);
+            text-align: center;
+            padding: 24px 0;
+        }
+        .analyze-compare {
+            overflow-x: auto;
+        }
+        .analyze-compare table {
+            min-width: 500px;
+        }
+        .analyze-compare td,
+        .analyze-compare th {
+            padding: 8px 10px;
+        }
+        .analyze-compare .profit-pos {
+            color: var(--green);
+        }
+        .analyze-compare .profit-neg {
+            color: var(--red);
+        }
+
+        /* ── Misc ── */
+        .flex-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+        .mt-2 {
+            margin-top: 12px;
+        }
+        .mb-2 {
+            margin-bottom: 12px;
+        }
+        .gap-2 {
+            gap: 8px;
+        }
+        .text-center {
+            text-align: center;
+        }
+        .text-ellipsis {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .w-full {
+            width: 100%;
+        }
+    </style>
 </head>
 <body>
 
-<header>
-  <div class="header-inner">
-    <div class="logo">
-      <div class="logo-icon">⚔️</div>
-      <div class="logo-text">Albion <span>Calc</span></div>
-    </div>
-    <nav class="tabs" role="tablist">
-      <button class="tab active" role="tab" aria-selected="true" onclick="switchTab('upgrade',this)"><span class="tab-dot"></span> Upgrade</button>
-      <button class="tab" role="tab" aria-selected="false" onclick="switchTab('crafting',this)"><span class="tab-dot"></span> Crafting</button>
-    </nav>
-  </div>
-</header>
-
-<main>
-
-<!-- ══════════════ UPGRADE ══════════════ -->
-<div id="panel-upgrade" class="panel active">
-
-  <div class="card">
-    <p class="card-title">Setup</p>
-    <div class="grid g2">
-      <div><label>Item type</label>
-        <select id="u-itemType" onchange="uOnItemType()">
-          <option value="">— Custom —</option>
-          <option value="head">Head (96)</option>
-          <option value="boots">Boots (96)</option>
-          <option value="cape">Cape (96)</option>
-          <option value="offhand">Off Hand (96)</option>
-          <option value="bag" selected>Bag (192)</option>
-          <option value="chest">Chest (192)</option>
-          <option value="weapon">Weapon (288)</option>
-        </select>
-      </div>
-      <div><label>Number of items</label><input type="number" id="u-num" value="1" min="1" oninput="uCalc()"></div>
-      <div><label>T4.0 buy price (silver)</label><input type="number" id="u-buyPrice" value="4399" min="0" oninput="uCalc()"></div>
-    </div>
-  </div>
-
-  <div class="card">
-    <p class="card-title">Taxes & fees</p>
-    <div class="grid g3">
-      <div><label>Buying tax (%)</label><input type="number" id="u-buyTax" value="2.5" min="0" step="0.1" oninput="uCalc()"><p class="hint">On each material purchase</p></div>
-      <div><label>Selling tax (%)</label><input type="number" id="u-sellTax" value="8" min="0" step="0.1" oninput="uCalc()"><p class="hint">On sale revenue</p></div>
-      <div><label>Setup fee (%)</label><input type="number" id="u-setupFee" value="2.5" min="0" step="0.1" oninput="uCalc()"><p class="hint">On sale revenue</p></div>
-    </div>
-  </div>
-
-  <div class="card">
-    <p class="card-title">Materials per item</p>
-    <div class="grid g2">
-      <div><label>Runes needed</label><input type="number" id="u-runesQty" value="192" min="0" oninput="uCalc()"><p class="hint" id="u-runesHint">Set by item type</p></div>
-      <div><label>Rune price (silver)</label><input type="number" id="u-runePrice" value="10" min="0" oninput="uCalc()"></div>
-      <div><label>Souls needed</label><input type="number" id="u-soulsQty" value="192" min="0" oninput="uCalc()"><p class="hint" id="u-soulsHint">Set by item type</p></div>
-      <div><label>Soul price (silver)</label><input type="number" id="u-soulPrice" value="98" min="0" oninput="uCalc()"></div>
-      <div><label>Relics needed</label><input type="number" id="u-relicsQty" value="0" min="0" oninput="uCalc()"></div>
-      <div><label>Relic price (silver)</label><input type="number" id="u-relicPrice" value="0" min="0" oninput="uCalc()"></div>
-    </div>
-  </div>
-
-  <div class="breakdown">
-    <div class="card" style="margin-bottom:0">
-      <p class="card-title">Cost per item</p>
-      <table><thead><tr><th>Item</th><th>Base</th><th>Tax</th><th>Total</th></tr></thead>
-      <tbody id="u-perItemBody"></tbody></table>
-    </div>
-    <div class="card" style="margin-bottom:0">
-      <p class="card-title">Total materials needed</p>
-      <table><thead><tr><th>Item</th><th>Qty</th><th>Base</th><th>With tax</th></tr></thead>
-      <tbody id="u-totalMatsBody"></tbody></table>
-    </div>
-  </div>
-
-  <div class="card">
-    <p class="card-title">Key metrics</p>
-    <div class="grid g-sum">
-      <div class="metric metric-highlight"><p class="metric-label">Cost per item</p><p class="metric-val" id="u-m-cpi">—</p><p class="metric-sub">incl. all buying taxes</p></div>
-      <div class="metric metric-breakeven"><p class="metric-label">Break-even price</p><p class="metric-val" id="u-m-bep">—</p><p class="metric-sub">min. sell to not lose</p></div>
-      <div class="metric"><p class="metric-label">Total cost</p><p class="metric-val" id="u-s-cost" style="color:var(--red)">—</p><p class="metric-sub">all items combined</p></div>
-      <div class="metric"><p class="metric-label">ROI</p><p class="metric-val" id="u-m-roi">—</p><p class="metric-sub">profit ÷ total cost</p></div>
-      <div class="metric"><p class="metric-label">Profit / Loss</p><p class="metric-val" id="u-s-profit">—</p></div>
-      <div class="metric"><p class="metric-label">Margin</p><p class="metric-val" id="u-s-margin">—</p><p class="metric-sub">profit ÷ net revenue</p></div>
-    </div>
-  </div>
-
-  <!-- PRICE SUGGESTIONS -->
-  <div class="card">
-    <p class="card-title">Price suggestions <span class="badge badge-gold">Custom targets</span></p>
-    <p style="font-size:12px;color:var(--text2);margin-bottom:14px;">Set your target profit % for each tier — the suggested sell price is calculated automatically to hit that margin after all taxes.</p>
-    <div class="g-suggest grid" id="u-suggestions">
-      <!-- rendered by JS -->
-    </div>
-  </div>
-
-  <div class="card">
-    <p class="card-title">Selling fees breakdown</p>
-    <div style="margin-bottom:12px;">
-      <label>T4.1 sell price (silver) <span style="font-weight:400;color:var(--text3);">— for fees & summary below</span></label>
-      <input type="number" id="u-sellPrice" value="0" min="0" oninput="uCalc()">
-    </div>
-    <table>
-      <thead><tr><th>Fee</th><th>Rate</th><th>Amount</th></tr></thead>
-      <tbody>
-        <tr><td>Gross revenue</td><td>—</td><td id="u-sf-rev">—</td></tr>
-        <tr><td>Selling tax</td><td id="u-sf-strate" class="tax-cell">—</td><td id="u-sf-stamt" class="tax-cell">—</td></tr>
-        <tr><td>Setup fee</td><td id="u-sf-sfrate" class="tax-cell">—</td><td id="u-sf-sfamt" class="tax-cell">—</td></tr>
-        <tr><td>Total fees</td><td id="u-sf-trate" class="tax-cell">—</td><td id="u-sf-tamt" class="tax-cell">—</td></tr>
-        <tr class="total-row"><td colspan="2">Net revenue</td><td id="u-sf-net" style="color:var(--text)!important">—</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-</div>
-
-<!-- ══════════════ CRAFTING ══════════════ -->
-<div id="panel-crafting" class="panel">
-
-  <div class="card">
-    <p class="card-title">Setup</p>
-    <div class="grid g2">
-      <div><label>Item name</label><input type="text" id="c-name" value="Crafted item" oninput="cCalc()"></div>
-      <div><label>Quantity to craft</label><input type="number" id="c-num" value="1" min="1" oninput="cCalc()"></div>
-    </div>
-  </div>
-
-  <div class="card">
-    <p class="card-title">Taxes & fees</p>
-    <div class="grid g3">
-      <div><label>Buying tax (%)</label><input type="number" id="c-buyTax" value="2.5" min="0" step="0.1" oninput="cCalc()"><p class="hint">On each material purchase</p></div>
-      <div><label>Selling tax (%)</label><input type="number" id="c-sellTax" value="8" min="0" step="0.1" oninput="cCalc()"><p class="hint">On sale revenue</p></div>
-      <div><label>Setup fee (%)</label><input type="number" id="c-setupFee" value="2.5" min="0" step="0.1" oninput="cCalc()"><p class="hint">On sale revenue</p></div>
-      <div><label>Crafting station fee (%)</label><input type="number" id="c-craftFee" value="0" min="0" step="0.1" oninput="cCalc()"><p class="hint">City / island usage fee</p></div>
-    </div>
-  </div>
-
-  <div class="card">
-    <p class="card-title">Craft return rate <span class="badge badge-gold">Albion mechanic</span></p>
-    <p style="font-size:12px;color:var(--text2);margin-bottom:14px;">Albion returns some materials back after crafting. This saves silver — but <strong style="color:var(--text)">your material quantities to buy stay the same</strong>. The saving is shown separately below.</p>
-    <div class="grid g2">
-      <div>
-        <label>Return rate (%)</label>
-        <div class="return-row">
-          <input type="range" id="c-returnSlider" min="0" max="100" value="47.9" step="0.1" oninput="cSyncReturn('slider')">
-          <span class="return-val" id="c-returnDisplay">47.9%</span>
+    <header>
+        <div class="header-inner">
+            <div class="logo">
+                <div class="logo-icon">⚔️</div>
+                <div class="logo-text">Albion <span>Calc</span></div>
+            </div>
+            <nav class="tabs" role="tablist">
+                <button class="tab active" role="tab" aria-selected="true" onclick="switchTab('upgrade',this)"><span class="tab-dot"></span> Upgrade</button>
+                <button class="tab" role="tab" aria-selected="false" onclick="switchTab('crafting',this)"><span class="tab-dot"></span> Crafting</button>
+                <button class="tab" role="tab" aria-selected="false" onclick="switchTab('market',this)"><span class="tab-dot"></span> Market Board</button>
+                <button class="tab" role="tab" aria-selected="false" onclick="switchTab('analyze',this)"><span class="tab-dot"></span> Analyze</button>
+            </nav>
         </div>
-        <p class="hint">Base: 47.9% — with focus: up to 92%</p>
-      </div>
-      <div>
-        <label>Return rate (manual %)</label>
-        <input type="number" id="c-returnInput" value="47.9" min="0" max="100" step="0.1" oninput="cSyncReturn('input')">
-      </div>
-    </div>
-  </div>
+    </header>
 
-  <div class="card">
-    <p class="card-title">Materials per craft</p>
-    <div id="c-matsList"></div>
-    <div class="add-mat-wrap"><button class="btn btn-gold" onclick="cAddMat()">+ Add material</button></div>
-  </div>
+    <main>
 
-  <div class="breakdown">
-    <div class="card" style="margin-bottom:0">
-      <p class="card-title">Cost per craft</p>
-      <table><thead><tr><th>Material</th><th>Qty to buy</th><th>Base</th><th>Tax</th><th>Total</th></tr></thead>
-      <tbody id="c-perCraftBody"></tbody></table>
-    </div>
-    <div class="card" style="margin-bottom:0">
-      <p class="card-title">Total materials to buy</p>
-      <table><thead><tr><th>Material</th><th>Total qty</th><th>Base</th><th>With tax</th></tr></thead>
-      <tbody id="c-totalMatsBody"></tbody></table>
-    </div>
-  </div>
+        <!-- ══════════════ UPGRADE ══════════════ -->
+        <div id="panel-upgrade" class="panel active">
+            <div class="card">
+                <p class="card-title">Setup</p>
+                <div class="grid g2">
+                    <div><label>Item type</label>
+                        <select id="u-itemType" onchange="uOnItemType()">
+                            <option value="">— Custom —</option>
+                            <option value="head">Head (96)</option>
+                            <option value="boots">Boots (96)</option>
+                            <option value="cape">Cape (96)</option>
+                            <option value="offhand">Off Hand (96)</option>
+                            <option value="bag" selected>Bag (192)</option>
+                            <option value="chest">Chest (192)</option>
+                            <option value="weapon">Weapon (288)</option>
+                        </select>
+                    </div>
+                    <div><label>Number of items</label><input type="number" id="u-num" value="1" min="1" oninput="uCalc()"></div>
+                    <div><label>T4.0 buy price (silver)</label><input type="number" id="u-buyPrice" value="4399" min="0" oninput="uCalc()"></div>
+                </div>
+            </div>
 
-  <div class="card">
-    <p class="card-title">Key metrics</p>
-    <div class="grid g-sum">
-      <div class="metric metric-highlight"><p class="metric-label">Cost per craft</p><p class="metric-val" id="c-m-cpc">—</p><p class="metric-sub">after return savings</p></div>
-      <div class="metric metric-breakeven"><p class="metric-label">Break-even price</p><p class="metric-val" id="c-m-bep">—</p><p class="metric-sub">min. sell to not lose</p></div>
-      <div class="metric" style="background:var(--green-bg);border-color:rgba(76,175,125,0.2)"><p class="metric-label" style="color:var(--green)">Return savings</p><p class="metric-val glow-gold" id="c-m-savings">—</p><p class="metric-sub">silver saved per craft</p></div>
-      <div class="metric"><p class="metric-label">Total cost</p><p class="metric-val" id="c-s-cost" style="color:var(--red)">—</p></div>
-      <div class="metric"><p class="metric-label">ROI</p><p class="metric-val" id="c-m-roi">—</p><p class="metric-sub">profit ÷ total cost</p></div>
-      <div class="metric"><p class="metric-label">Crafting fee cost</p><p class="metric-val" id="c-m-cfee" style="color:var(--orange)">—</p></div>
-    </div>
-  </div>
+            <div class="card">
+                <p class="card-title">Taxes & fees</p>
+                <div class="grid g3">
+                    <div><label>Buying tax (%)</label><input type="number" id="u-buyTax" value="2.5" min="0" step="0.1" oninput="uCalc()"><p class="hint">On each material purchase</p></div>
+                    <div><label>Selling tax (%)</label><input type="number" id="u-sellTax" value="8" min="0" step="0.1" oninput="uCalc()"><p class="hint">On sale revenue</p></div>
+                    <div><label>Setup fee (%)</label><input type="number" id="u-setupFee" value="2.5" min="0" step="0.1" oninput="uCalc()"><p class="hint">On sale revenue</p></div>
+                </div>
+            </div>
 
-  <!-- PRICE SUGGESTIONS -->
-  <div class="card">
-    <p class="card-title">Price suggestions <span class="badge badge-gold">Custom targets</span></p>
-    <p style="font-size:12px;color:var(--text2);margin-bottom:14px;">Set your target profit % for each tier — the suggested sell price is calculated automatically to hit that margin after all taxes.</p>
-    <div class="g-suggest grid" id="c-suggestions">
-      <!-- rendered by JS -->
-    </div>
-  </div>
+            <div class="card">
+                <p class="card-title">Materials per item</p>
+                <div class="grid g2">
+                    <div><label>Runes needed</label><input type="number" id="u-runesQty" value="192" min="0" oninput="uCalc()"><p class="hint" id="u-runesHint">Set by item type</p></div>
+                    <div><label>Rune price (silver)</label><input type="number" id="u-runePrice" value="10" min="0" oninput="uCalc()"></div>
+                    <div><label>Souls needed</label><input type="number" id="u-soulsQty" value="192" min="0" oninput="uCalc()"><p class="hint" id="u-soulsHint">Set by item type</p></div>
+                    <div><label>Soul price (silver)</label><input type="number" id="u-soulPrice" value="98" min="0" oninput="uCalc()"></div>
+                    <div><label>Relics needed</label><input type="number" id="u-relicsQty" value="0" min="0" oninput="uCalc()"></div>
+                    <div><label>Relic price (silver)</label><input type="number" id="u-relicPrice" value="0" min="0" oninput="uCalc()"></div>
+                </div>
+            </div>
 
-  <div class="card">
-    <p class="card-title">Selling fees breakdown</p>
-    <div style="margin-bottom:12px;">
-      <label>Sell price per item (silver) <span style="font-weight:400;color:var(--text3);">— for fees & summary below</span></label>
-      <input type="number" id="c-sellPrice" value="0" min="0" oninput="cCalc()">
-    </div>
-    <table>
-      <thead><tr><th>Fee</th><th>Rate</th><th>Amount</th></tr></thead>
-      <tbody>
-        <tr><td>Gross revenue</td><td>—</td><td id="c-sf-rev">—</td></tr>
-        <tr><td>Selling tax</td><td id="c-sf-strate" class="tax-cell">—</td><td id="c-sf-stamt" class="tax-cell">—</td></tr>
-        <tr><td>Setup fee</td><td id="c-sf-sfrate" class="tax-cell">—</td><td id="c-sf-sfamt" class="tax-cell">—</td></tr>
-        <tr><td>Crafting fee</td><td id="c-sf-cfrate" class="tax-cell">—</td><td id="c-sf-cfamt" class="tax-cell">—</td></tr>
-        <tr><td>Total fees</td><td id="c-sf-trate" class="tax-cell">—</td><td id="c-sf-tamt" class="tax-cell">—</td></tr>
-        <tr class="total-row"><td colspan="2">Net revenue</td><td id="c-sf-net" style="color:var(--text)!important">—</td></tr>
-      </tbody>
-    </table>
-    <div class="grid g-sum" style="margin-top:14px;">
-      <div class="metric"><p class="metric-label">Net revenue</p><p class="metric-val" id="c-s-net">—</p></div>
-      <div class="metric"><p class="metric-label">Profit / Loss</p><p class="metric-val" id="c-s-profit">—</p></div>
-      <div class="metric"><p class="metric-label">Margin</p><p class="metric-val" id="c-s-margin">—</p></div>
-    </div>
-  </div>
+            <div class="breakdown">
+                <div class="card" style="margin-bottom:0">
+                    <p class="card-title">Cost per item</p>
+                    <table><thead><tr><th>Item</th><th>Base</th><th>Tax</th><th>Total</th></tr></thead>
+                        <tbody id="u-perItemBody"></tbody></table>
+                </div>
+                <div class="card" style="margin-bottom:0">
+                    <p class="card-title">Total materials needed</p>
+                    <table><thead><tr><th>Item</th><th>Qty</th><th>Base</th><th>With tax</th></tr></thead>
+                        <tbody id="u-totalMatsBody"></tbody></table>
+                </div>
+            </div>
 
-</div>
-</main>
+            <div class="card">
+                <p class="card-title">Key metrics</p>
+                <div class="grid g-sum">
+                    <div class="metric metric-highlight"><p class="metric-label">Cost per item</p><p class="metric-val" id="u-m-cpi">—</p><p class="metric-sub">incl. all buying taxes</p></div>
+                    <div class="metric metric-breakeven"><p class="metric-label">Break-even price</p><p class="metric-val" id="u-m-bep">—</p><p class="metric-sub">min. sell to not lose</p></div>
+                    <div class="metric"><p class="metric-label">Total cost</p><p class="metric-val" id="u-s-cost" style="color:var(--red)">—</p><p class="metric-sub">all items combined</p></div>
+                    <div class="metric"><p class="metric-label">ROI</p><p class="metric-val" id="u-m-roi">—</p><p class="metric-sub">profit ÷ total cost</p></div>
+                    <div class="metric"><p class="metric-label">Profit / Loss</p><p class="metric-val" id="u-s-profit">—</p></div>
+                    <div class="metric"><p class="metric-label">Margin</p><p class="metric-val" id="u-s-margin">—</p><p class="metric-sub">profit ÷ net revenue</p></div>
+                </div>
+            </div>
 
-<script>
-function sv(n){return Math.round(n).toLocaleString()+' s';}
-function pct(n){return (+n).toFixed(1)+'%';}
-function g(id){return document.getElementById(id);}
-function fv(id){return parseFloat(g(id).value)||0;}
-function iv(id){return parseInt(g(id).value)||1;}
-
-// Shared state for suggestion target %
-const uTargets=[15,25,40];
-const cTargets=[15,25,40];
-
-function switchTab(name,btn){
-  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
-  document.querySelectorAll('.tab').forEach(t=>{t.classList.remove('active');t.setAttribute('aria-selected','false');});
-  g('panel-'+name).classList.add('active');
-  btn.classList.add('active');btn.setAttribute('aria-selected','true');
-}
-
-function profitColor(el,profit){
-  el.style.transition='color 0.3s,text-shadow 0.3s';
-  if(profit>0){el.className='metric-val glow-green';}
-  else if(profit<0){el.className='metric-val glow-red';}
-  else{el.className='metric-val';el.style.color='';}
-}
-
-// sellRate = combined sell+setup+extra fees as fraction
-// suggestedPrice = costPerItem / (1 - sellRate) * (1 + targetProfit/100)
-// We want: net = gross*(1-sellRate) = cost*(1+roi) => gross = cost*(1+roi)/(1-sellRate)
-function suggestedPrice(costPerItem, sellRate, targetROI){
-  if(sellRate>=1) return 0;
-  // target ROI on cost: profit = cost * targetROI/100
-  // net = cost + profit = cost*(1+targetROI/100)
-  // gross = net / (1-sellRate)
-  return costPerItem * (1 + targetROI/100) / (1 - sellRate);
-}
-
-const TIER_META=[
-  {key:'low', label:'Tier 1', color:'#64b5f6', borderColor:'rgba(100,181,246,0.25)', bgColor:'rgba(100,181,246,0.05)'},
-  {key:'mid', label:'Tier 2', color:'var(--gold2)', borderColor:'rgba(200,168,75,0.25)', bgColor:'rgba(200,168,75,0.05)'},
-  {key:'high',label:'Tier 3', color:'var(--green)', borderColor:'rgba(76,175,125,0.25)', bgColor:'rgba(76,175,125,0.05)'},
-];
-
-function renderSuggestions(pfx, targets){
-  const container=g(pfx+'suggestions');
-  container.innerHTML=TIER_META.map((t,i)=>`
-    <div class="suggest-card" id="${pfx}sc-${t.key}" style="border-color:${t.borderColor};background:${t.bgColor};">
-      <div class="suggest-header">
-        <span class="suggest-tier" style="color:${t.color};">${t.label}</span>
-        <div style="display:flex;align-items:center;gap:5px;">
-          <input class="suggest-tier-input" type="number" id="${pfx}st-${t.key}" value="${targets[i]}" min="0" max="500" step="1"
-            style="color:${t.color};border-color:${t.borderColor};"
-            oninput="${pfx==='u-'?'uCalc':'cCalc'}()">
-          <span style="font-size:12px;color:${t.color};font-weight:600;">% ROI</span>
+            <div class="card">
+                <p class="card-title">Selling fees breakdown</p>
+                <div style="margin-bottom:12px;">
+                    <label>T4.1 sell price (silver) <span style="font-weight:400;color:var(--text3);">— for fees & summary below</span></label>
+                    <input type="number" id="u-sellPrice" value="0" min="0" oninput="uCalc()">
+                </div>
+                <table>
+                    <thead><tr><th>Fee</th><th>Rate</th><th>Amount</th></tr></thead>
+                    <tbody>
+                        <tr><td>Gross revenue</td><td>—</td><td id="u-sf-rev">—</td></tr>
+                        <tr><td>Selling tax</td><td id="u-sf-strate" class="tax-cell">—</td><td id="u-sf-stamt" class="tax-cell">—</td></tr>
+                        <tr><td>Setup fee</td><td id="u-sf-sfrate" class="tax-cell">—</td><td id="u-sf-sfamt" class="tax-cell">—</td></tr>
+                        <tr><td>Total fees</td><td id="u-sf-trate" class="tax-cell">—</td><td id="u-sf-tamt" class="tax-cell">—</td></tr>
+                        <tr class="total-row"><td colspan="2">Net revenue</td><td id="u-sf-net" style="color:var(--text)!important">—</td></tr>
+                    </tbody>
+                </table>
+            </div>
         </div>
-      </div>
-      <p style="font-size:11px;color:var(--text3);margin-bottom:6px;">Suggested sell price</p>
-      <p class="suggest-price" id="${pfx}sp-${t.key}" style="color:${t.color};">—</p>
-      <p class="suggest-profit" id="${pfx}spr-${t.key}" style="color:var(--text2);">—</p>
-      <p class="suggest-roi" id="${pfx}sroi-${t.key}">—</p>
-      <p class="suggest-desc" id="${pfx}sdesc-${t.key}">—</p>
-    </div>
-  `).join('');
-}
 
-function updateSuggestions(pfx, costPerItem, num, sellRate, targets){
-  TIER_META.forEach((t,i)=>{
-    const roi=parseFloat(g(pfx+'st-'+t.key).value)||0;
-    const sp=suggestedPrice(costPerItem, sellRate, roi);
-    const gross=sp*num;
-    const net=gross*(1-sellRate);
-    const profit=net-costPerItem*num;
-    g(pfx+'sp-'+t.key).textContent=sp>0?sv(Math.ceil(sp)):'Set taxes first';
-    g(pfx+'spr-'+t.key).textContent=sp>0?`Profit: +${sv(Math.round(profit))} total`:'—';
-    g(pfx+'sroi-'+t.key).textContent=sp>0?`ROI: +${roi}%  ·  Margin: ${net>0?((profit/net)*100).toFixed(1):'—'}%`:'—';
-    g(pfx+'sdesc-'+t.key).textContent=sp>0?`For ${num} item${num>1?'s':''}: sell each at ${sv(Math.ceil(sp))}`:'—';
-  });
-}
+        <!-- ══════════════ MARKET BOARD ══════════════ -->
+        <div id="panel-market" class="panel">
+            <div class="card">
+                <p class="card-title">Refined materials — Price board <span class="badge badge-blue">Auto-saved</span></p>
+                <p style="font-size:12px;color:var(--text2);margin-bottom:16px;">Enter the current market prices for each refined material. These feed live into your crafting recipes.</p>
+                <div style="overflow-x:auto;">
+                    <table id="board-table" style="width:100%;min-width:480px;">
+                        <thead>
+                            <tr>
+                                <th style="text-align:left;min-width:110px;">Material</th>
+                                <th>T4</th><th>T5</th><th>T6</th><th>T7</th><th>T8</th>
+                            </tr>
+                        </thead>
+                        <tbody id="board-tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
 
-function sellFeesBlock(pfx,gross,sellT,setupT,stPct,sfPct,hasSell,extraFee,extraPct){
-  const stAmt=gross*sellT,sfAmt=gross*setupT,cfAmt=gross*extraFee;
-  const total=stAmt+sfAmt+cfAmt,net=gross-total;
-  g(pfx+'sf-rev').textContent=hasSell?sv(gross):'—';
-  g(pfx+'sf-strate').textContent=hasSell?pct(stPct):'—';
-  g(pfx+'sf-stamt').textContent=hasSell?'-'+sv(stAmt):'—';
-  g(pfx+'sf-sfrate').textContent=hasSell?pct(sfPct):'—';
-  g(pfx+'sf-sfamt').textContent=hasSell?'-'+sv(sfAmt):'—';
-  if(g(pfx+'sf-cfrate')){
-    g(pfx+'sf-cfrate').textContent=hasSell?pct(extraPct):'—';
-    g(pfx+'sf-cfamt').textContent=hasSell?'-'+sv(cfAmt):'—';
-  }
-  g(pfx+'sf-trate').textContent=hasSell?pct(stPct+sfPct+extraPct):'—';
-  g(pfx+'sf-tamt').textContent=hasSell?'-'+sv(total):'—';
-  g(pfx+'sf-net').textContent=hasSell?sv(net):'—';
-  return{net,total};
-}
+        <!-- ══════════════ CRAFTING ══════════════ -->
+        <div id="panel-crafting" class="panel">
 
-// ── UPGRADE ──────────────────────────────────────────
-const U_PRESETS={head:96,boots:96,cape:96,offhand:96,bag:192,chest:192,weapon:288};
+            <!-- Step nav -->
+            <div class="c-step-nav">
+                <button class="c-step-btn c-active" onclick="cScrollTo('c-sec-setup',this)">⚙️ Setup</button>
+                <button class="c-step-btn" onclick="cScrollTo('c-sec-mats',this)">🧱 Materials</button>
+                <button class="c-step-btn" onclick="cScrollTo('c-sec-results',this)">📊 Results</button>
+            </div>
 
-function uOnItemType(){
-  const t=g('u-itemType').value;
-  if(t&&U_PRESETS[t]){
-    g('u-runesQty').value=U_PRESETS[t];
-    g('u-soulsQty').value=U_PRESETS[t];
-    g('u-runesHint').textContent='Fixed for '+t;
-    g('u-soulsHint').textContent='Fixed for '+t;
-  }else{
-    g('u-runesHint').textContent='Custom value';
-    g('u-soulsHint').textContent='Custom value';
-  }
-  uCalc();
-}
+            <!-- ══ QUICK PROFIT BANNER ══ -->
+            <div id="quickBanner" class="quick-banner neutral">
+                <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+                    <span class="qb-status-icon" id="qb-icon">📊</span>
+                    <div>
+                        <div class="qb-label">Quick Profit Check</div>
+                        <div class="qb-status" id="qb-status">
+                            <span id="qb-profit" class="qb-value" style="color:var(--text3);">—</span>
+                            <span id="qb-roi" style="font-size:13px;color:var(--text3);">ROI —</span>
+                            <span id="qb-bep" style="font-size:13px;color:var(--text3);">Break-even —</span>
+                        </div>
+                    </div>
+                </div>
+                <div id="qb-badge" style="font-size:13px;font-weight:600;color:var(--text3);padding:4px 12px;border-radius:20px;background:var(--bg4);">Enter sell price</div>
+            </div>
 
-function uCalc(){
-  const num=iv('u-num'),itemBase=fv('u-buyPrice'),sell=fv('u-sellPrice');
-  const buyT=fv('u-buyTax')/100,sellT=fv('u-sellTax')/100,setupT=fv('u-setupFee')/100;
-  const stPct=fv('u-sellTax'),sfPct=fv('u-setupFee');
-  const rN=fv('u-runesQty'),rP=fv('u-runePrice');
-  const sN=fv('u-soulsQty'),sP=fv('u-soulPrice');
-  const rlN=fv('u-relicsQty'),rlP=fv('u-relicPrice');
+            <!-- ══ SETUP ══ -->
+            <div id="c-sec-setup" class="c-section">
 
-  const mats=[
-    {label:'T4.0 item',base:itemBase,qty:num},
-    {label:`Runes (${rN}×${rP})`,base:rN*rP,qty:rN*num},
-    {label:`Souls (${sN}×${sP})`,base:sN*sP,qty:sN*num},
-  ];
-  if(rlN>0||rlP>0) mats.push({label:`Relics (${rlN}×${rlP})`,base:rlN*rlP,qty:rlN*num});
+                <div class="card">
+                    <p class="card-title">Item lookup <span class="badge badge-blue">Auto-fill recipe</span></p>
+                    <p style="font-size:12px;color:var(--text2);margin-bottom:12px;">Type an item ID (e.g. <code style="background:var(--bg4);padding:1px 6px;border-radius:3px;">T4_BAG</code>) or pick from the list. Fetches the full crafting recipe from Albion's API.</p>
+                    <div class="item-lookup-wrap">
+                        <input type="text" id="c-itemLookup" placeholder="Search item… e.g. T4_BAG, T5_CHEST" autocomplete="off">
+                        <div class="item-suggestions" id="c-itemSuggestions"></div>
+                    </div>
+                    <div class="item-lookup-status" id="c-lookupStatus">Type an item ID to fetch recipe</div>
+                    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">
+                        <button class="btn btn-gold" onclick="cFetchItem()">🔍 Fetch recipe</button>
+                        <button class="btn" onclick="cClearLookup()">✕ Clear</button>
+                    </div>
+                </div>
 
-  let gBase=0,gTax=0,pi='',tm='';
-  mats.forEach(m=>{
-    const tax=m.base*buyT,total=m.base+tax;
-    pi+=`<tr><td>${m.label}</td><td>${sv(m.base)}</td><td class="tax-cell">+${sv(tax)}</td><td>${sv(total)}</td></tr>`;
-    tm+=`<tr><td>${m.label.split('(')[0].trim()}</td><td>${m.qty.toLocaleString()}</td><td>${sv(m.base*num)}</td><td>${sv(total*num)}</td></tr>`;
-    gBase+=m.base*num;gTax+=tax*num;
-  });
-  const grandCost=gBase+gTax,cpi=grandCost/num;
-  pi+=`<tr class="total-row"><td colspan="3">Total per item</td><td>${sv(cpi)}</td></tr>`;
-  tm+=`<tr class="total-row"><td colspan="2">Total buying tax</td><td colspan="2" class="tax-cell" style="text-align:right">${sv(gTax)}</td></tr>`;
-  g('u-perItemBody').innerHTML=pi;
-  g('u-totalMatsBody').innerHTML=tm;
+                <div class="card">
+                    <p class="card-title">Presets <span class="badge badge-blue">Saved locally</span></p>
+                    <div style="display:flex;gap:8px;align-items:flex-end;margin-bottom:12px;flex-wrap:wrap;">
+                        <div style="flex:1;min-width:140px;"><label>Preset name</label><input type="text" id="c-presetName" placeholder="e.g. Bag T4 — Caerleon"></div>
+                        <button class="btn btn-gold" onclick="cSavePreset()" style="flex-shrink:0;white-space:nowrap;">💾 Save</button>
+                    </div>
+                    <div class="preset-wrap">
+                        <div id="c-presetList">
+                            <p style="font-size:12px;color:var(--text3);">No saved presets yet.</p>
+                        </div>
+                    </div>
+                </div>
 
-  const sellRate=sellT+setupT;
-  const bep=sellRate<1?cpi/(1-sellRate):0;
-  g('u-m-cpi').textContent=sv(cpi);
-  g('u-m-bep').textContent=sv(Math.ceil(bep));
-  g('u-s-cost').textContent=sv(grandCost);
+                <div class="card">
+                    <p class="card-title">Setup</p>
+                    <div class="grid g2">
+                        <div><label>Item name</label><input type="text" id="c-name" value="Crafted item" oninput="cCalc();cUpdateBanner();"></div>
+                        <div><label>Quantity to craft</label><input type="number" id="c-num" value="1" min="1" oninput="cCalc();cUpdateBanner();"></div>
+                    </div>
+                </div>
 
-  const hasSell=sell>0,gross=sell*num;
-  const{net}=sellFeesBlock('u-',gross,sellT,setupT,stPct,sfPct,hasSell,0,0);
-  const profit=net-grandCost;
-  const roi=grandCost>0?(profit/grandCost*100).toFixed(1):null;
-  const margin=net>0?(profit/net*100).toFixed(1):null;
+                <div class="card">
+                    <p class="card-title">Taxes & fees <span class="badge badge-blue">Auto-saved</span></p>
+                    <div class="grid g3">
+                        <div><label>Buying tax (%)</label><input type="number" id="c-buyTax" value="2.5" min="0" step="0.1" oninput="cCalc();cUpdateBanner();taxesSave();"><p class="hint">On each material purchase</p></div>
+                        <div><label>Selling tax (%)</label><input type="number" id="c-sellTax" value="8" min="0" step="0.1" oninput="cCalc();cUpdateBanner();taxesSave();"><p class="hint">On sale revenue</p></div>
+                        <div><label>Setup fee (%)</label><input type="number" id="c-setupFee" value="2.5" min="0" step="0.1" oninput="cCalc();cUpdateBanner();taxesSave();"><p class="hint">On sale revenue</p></div>
+                    </div>
+                </div>
 
-  const roiEl=g('u-m-roi');
-  if(hasSell&&roi!==null){roiEl.textContent=roi+'%';roiEl.className='metric-val'+(+roi>0?' glow-green':+roi<0?' glow-red':'');}
-  else{roiEl.textContent='—';roiEl.className='metric-val';roiEl.style.color='';}
+                <div class="card">
+                    <p class="card-title">Craft return rate <span class="badge badge-gold">Albion mechanic</span></p>
+                    <p style="font-size:12px;color:var(--text2);margin-bottom:14px;">Albion returns some materials back after crafting. This saves silver — but <strong style="color:var(--text)">your material quantities to buy stay the same</strong>.</p>
+                    <div class="grid g2">
+                        <div>
+                            <label>Return rate (%)</label>
+                            <div class="return-row">
+                                <input type="range" id="c-returnSlider" min="0" max="100" value="47.9" step="0.1" oninput="cSyncReturn('slider')">
+                                <span class="return-val" id="c-returnDisplay">47.9%</span>
+                            </div>
+                            <p class="hint">Base: 47.9% — with focus: up to 92%</p>
+                        </div>
+                        <div>
+                            <label>Return rate (manual %)</label>
+                            <input type="number" id="c-returnInput" value="47.9" min="0" max="100" step="0.1" oninput="cSyncReturn('input');taxesSave();">
+                        </div>
+                    </div>
+                </div>
 
-  const pe=g('u-s-profit'),me=g('u-s-margin');
-  if(hasSell){
-    pe.textContent=(profit>=0?'+':'')+Math.round(profit).toLocaleString()+' s';
-    profitColor(pe,profit);
-    me.textContent=(margin||'0')+'%';
-    me.className=+margin>0?'metric-val glow-green':+margin<0?'metric-val glow-red':'metric-val';
-  }else{
-    pe.textContent='Enter sell price';pe.className='metric-val';pe.style.color='var(--text3)';
-    me.textContent='—';me.className='metric-val';me.style.color='';
-  }
+            </div><!-- /c-sec-setup -->
 
-  updateSuggestions('u-',cpi,num,sellRate,uTargets);
-}
+            <!-- ══ MATERIALS ══ -->
+            <div id="c-sec-mats" class="c-section">
 
-// ── CRAFTING ─────────────────────────────────────────
-let cMats=[{name:'Material 1',qty:1,price:0},{name:'Material 2',qty:1,price:0}];
+                <div class="card">
+                    <p class="card-title">Materials per craft</p>
+                    <div id="c-matsList"></div>
 
-function cSyncReturn(src){
-  if(src==='slider'){
-    const v=g('c-returnSlider').value;
-    g('c-returnInput').value=v;
-    g('c-returnDisplay').textContent=parseFloat(v).toFixed(1)+'%';
-  }else{
-    const v=Math.min(100,Math.max(0,fv('c-returnInput')));
-    g('c-returnSlider').value=v;
-    g('c-returnDisplay').textContent=v.toFixed(1)+'%';
-  }
-  cCalc();
-}
+                    <!-- Cost breakdown bar -->
+                    <div id="c-cost-bar-wrap" style="display:none;margin-top:16px;padding-top:14px;border-top:0.5px solid var(--border);">
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                            <span style="font-size:11px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:0.07em;">Cost breakdown</span>
+                        </div>
+                        <div class="cost-bar" id="c-cost-bar"></div>
+                        <div class="cost-legend" id="c-cost-legend"></div>
+                    </div>
 
-function cRender(){
-  g('c-matsList').innerHTML=cMats.map((m,i)=>`
-    <div class="mat-row">
-      <div><label>Name</label><input type="text" value="${m.name}" oninput="cUpd(${i},'name',this.value)"></div>
-      <div><label>Qty to buy</label><input type="number" value="${m.qty}" min="0" oninput="cUpd(${i},'qty',+this.value)"></div>
-      <div><label>Price each (silver)</label><input type="number" value="${m.price}" min="0" oninput="cUpd(${i},'price',+this.value)"></div>
-      <div style="padding-bottom:2px">${cMats.length>1?`<button class="btn btn-danger" onclick="cRmv(${i})" aria-label="Remove">✕</button>`:'<div style="width:36px"></div>'}</div>
-    </div>`).join('');
-  cCalc();
-}
+                    <div class="add-mat-wrap" style="margin-top:14px;">
+                        <button class="btn btn-gold" onclick="cAddMat()">+ Custom</button>
+                        <button class="btn" style="border-color:rgba(91,156,246,0.35);color:var(--blue);" onclick="cTogglePicker()">📋 From board</button>
+                    </div>
 
-function cUpd(i,k,v){cMats[i][k]=v;cCalc();}
-function cAddMat(){cMats.push({name:'Material '+(cMats.length+1),qty:1,price:0});cRender();}
-function cRmv(i){cMats.splice(i,1);cRender();}
+                    <div id="c-boardPicker" style="display:none;margin-top:10px;background:var(--bg3);border:0.5px solid rgba(91,156,246,0.25);border-radius:var(--radius-sm);padding:12px;">
+                        <label style="display:block;margin-bottom:8px;">Pick material</label>
+                        <div id="c-bpMatGrid" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;"></div>
+                        <div style="display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap;">
+                            <div style="width:80px;"><label>Tier</label>
+                                <select id="c-bpTier" style="border-color:rgba(91,156,246,0.3);">
+                                    <option value="4">T4</option><option value="5">T5</option><option value="6">T6</option><option value="7">T7</option><option value="8">T8</option>
+                                </select>
+                            </div>
+                            <div style="width:80px;"><label>Qty</label><input type="number" id="c-bpQty" value="1" min="1" style="border-color:rgba(91,156,246,0.3);"></div>
+                            <button class="btn" style="border-color:rgba(91,156,246,0.35);color:var(--blue);flex-shrink:0;" onclick="cAddFromBoard()">Add</button>
+                            <button class="btn" onclick="cTogglePicker()" style="flex-shrink:0;">Cancel</button>
+                        </div>
+                    </div>
+                </div>
 
-function cCalc(){
-  const num=iv('c-num'),sell=fv('c-sellPrice');
-  const buyT=fv('c-buyTax')/100,sellT=fv('c-sellTax')/100,setupT=fv('c-setupFee')/100;
-  const craftFee=fv('c-craftFee')/100,craftFeePct=fv('c-craftFee');
-  const stPct=fv('c-sellTax'),sfPct=fv('c-setupFee');
-  const returnRate=Math.min(100,Math.max(0,fv('c-returnInput')))/100;
+            </div><!-- /c-sec-mats -->
 
-  let gBase=0,gTax=0,savingsTotal=0,pc='',tm='';
-  cMats.forEach(m=>{
-    const qty=m.qty||0,price=m.price||0;
-    const fullBase=qty*price;                      // what you pay to buy (qty unchanged)
-    const fullTax=fullBase*buyT;
-    const fullCost=fullBase+fullTax;
-    const returnedVal=fullBase*returnRate;          // silver value returned
-    const netCost=fullCost-returnedVal;             // effective cost after return
-    const netTax=fullTax;
-    savingsTotal+=returnedVal*num;
+            <!-- ══ RESULTS ══ -->
+            <div id="c-sec-results" class="c-section">
 
-    pc+=`<tr><td>${m.name}</td><td>${qty.toLocaleString()}</td><td>${sv(fullBase)}</td><td class="tax-cell">+${sv(fullTax)}</td><td>${sv(netCost)}</td></tr>`;
-    tm+=`<tr><td>${m.name}</td><td>${(qty*num).toLocaleString()}</td><td>${sv(fullBase*num)}</td><td>${sv(netCost*num)}</td></tr>`;
-    gBase+=netCost*num;gTax+=fullTax*num;
-  });
+                <div class="breakdown">
+                    <div class="card" style="margin-bottom:0">
+                        <p class="card-title">Cost per craft</p>
+                        <table><thead><tr><th>Material</th><th>Qty</th><th>Base</th><th>Tax</th><th>Total</th></tr></thead>
+                            <tbody id="c-perCraftBody"></tbody></table>
+                    </div>
+                    <div class="card" style="margin-bottom:0">
+                        <p class="card-title">Total materials to buy</p>
+                        <table><thead><tr><th>Material</th><th>Total qty</th><th>Base</th><th>With tax</th></tr></thead>
+                            <tbody id="c-totalMatsBody"></tbody></table>
+                    </div>
+                </div>
 
-  const matCost=gBase;
-  const cfCost=matCost*craftFee;
-  const grandCost=matCost+cfCost;
-  const cpc=grandCost/num;
+                <div class="card">
+                    <p class="card-title">Key metrics</p>
+                    <div class="grid g-sum">
+                        <div class="metric metric-highlight"><p class="metric-label">Cost per craft</p><p class="metric-val" id="c-m-cpc">—</p><p class="metric-sub">after return savings</p></div>
+                        <div class="metric metric-breakeven"><p class="metric-label">Break-even price</p><p class="metric-val" id="c-m-bep">—</p><p class="metric-sub">min. sell to not lose</p></div>
+                        <div class="metric" style="background:var(--green-bg);border-color:rgba(76,175,125,0.2)"><p class="metric-label" style="color:var(--green)">Return savings</p><p class="metric-val glow-gold" id="c-m-savings">—</p><p class="metric-sub">silver saved per craft</p></div>
+                        <div class="metric"><p class="metric-label">Total cost</p><p class="metric-val" id="c-s-cost" style="color:var(--red)">—</p></div>
+                        <div class="metric"><p class="metric-label">ROI</p><p class="metric-val" id="c-m-roi">—</p><p class="metric-sub">profit ÷ total cost</p></div>
+                    </div>
+                    <div style="margin-top:14px;padding-top:14px;border-top:0.5px solid var(--border);display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;">
+                        <div style="flex:1;min-width:160px;">
+                            <label>Silver budget</label>
+                            <input type="number" id="c-budget" value="" min="0" placeholder="Enter your silver" oninput="cCalc();cUpdateBanner();">
+                        </div>
+                        <div class="metric" style="flex:2;min-width:180px;margin-bottom:0;">
+                            <p class="metric-label">Crafts you can afford</p>
+                            <p class="metric-val" id="c-m-afford">—</p>
+                            <p class="metric-sub" id="c-m-afford-sub"></p>
+                        </div>
+                    </div>
+                </div>
 
-  pc+=`<tr class="total-row"><td colspan="4">Total per craft (net after return)</td><td>${sv(cpc)}</td></tr>`;
-  tm+=`<tr class="total-row"><td colspan="2">Return savings</td><td colspan="2" class="tax-cell" style="text-align:right;color:var(--green)!important">-${sv(savingsTotal)}</td></tr>`;
-  g('c-perCraftBody').innerHTML=pc;
-  g('c-totalMatsBody').innerHTML=tm;
+                <div class="card">
+                    <p class="card-title">Selling fees breakdown</p>
+                    <div style="margin-bottom:12px;display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;">
+                        <div style="flex:1;min-width:160px;">
+                            <label>Sell price per item (silver) <span style="font-weight:400;color:var(--text3);">— for fees & summary</span></label>
+                            <input type="number" id="c-sellPrice" value="0" min="0" oninput="cCalc();cUpdateBanner();">
+                        </div>
+                        <button id="c-logProfitBtn" class="btn btn-gold" onclick="cLogProfit()" style="display:none;flex-shrink:0;">📝 Log Profit</button>
+                    </div>
+                    <table>
+                        <thead><tr><th>Fee</th><th>Rate</th><th>Amount</th></tr></thead>
+                        <tbody>
+                            <tr><td>Gross revenue</td><td>—</td><td id="c-sf-rev">—</td></tr>
+                            <tr><td>Selling tax</td><td id="c-sf-strate" class="tax-cell">—</td><td id="c-sf-stamt" class="tax-cell">—</td></tr>
+                            <tr><td>Setup fee</td><td id="c-sf-sfrate" class="tax-cell">—</td><td id="c-sf-sfamt" class="tax-cell">—</td></tr>
+                            <tr><td>Total fees</td><td id="c-sf-trate" class="tax-cell">—</td><td id="c-sf-tamt" class="tax-cell">—</td></tr>
+                            <tr class="total-row"><td colspan="2">Net revenue</td><td id="c-sf-net" style="color:var(--text)!important">—</td></tr>
+                        </tbody>
+                    </table>
+                    <div class="grid g-sum" style="margin-top:14px;">
+                        <div class="metric"><p class="metric-label">Net revenue</p><p class="metric-val" id="c-s-net">—</p></div>
+                        <div class="metric"><p class="metric-label">Profit / Loss</p><p class="metric-val" id="c-s-profit">—</p></div>
+                        <div class="metric"><p class="metric-label">Margin</p><p class="metric-val" id="c-s-margin">—</p></div>
+                    </div>
+                    <!-- Profit visual bar -->
+                    <div id="c-profit-bar-wrap" style="display:none;margin-top:14px;padding-top:14px;border-top:0.5px solid var(--border);">
+                        <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
+                            <span style="font-size:11px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:0.07em;">Revenue split</span>
+                            <div style="display:flex;gap:12px;">
+                                <span style="font-size:11px;color:var(--red);">■ Cost</span>
+                                <span style="font-size:11px;color:var(--orange);">■ Fees</span>
+                                <span style="font-size:11px;color:var(--green);">■ Profit</span>
+                            </div>
+                        </div>
+                        <div class="profit-bar" id="c-profit-bar"></div>
+                        <div id="c-profit-bar-label" style="font-size:11px;color:var(--text3);margin-top:6px;text-align:center;"></div>
+                    </div>
+                </div>
 
-  const sellRate=sellT+setupT+craftFee;
-  const bep=sellRate<1?cpc/(1-sellRate):0;
+            </div><!-- /c-sec-results -->
 
-  g('c-m-cpc').textContent=sv(cpc);
-  g('c-m-bep').textContent=sv(Math.ceil(bep));
-  g('c-m-savings').textContent=returnRate>0?sv(savingsTotal/num)+' /craft':'—';
-  g('c-s-cost').textContent=sv(grandCost);
-  g('c-m-cfee').textContent=cfCost>0?sv(cfCost):'—';
+        </div><!-- /panel-crafting -->
 
-  const hasSell=sell>0,gross=sell*num;
-  const{net}=sellFeesBlock('c-',gross,sellT,setupT,stPct,sfPct,hasSell,craftFee,craftFeePct);
-  const profit=net-grandCost;
-  const roi=grandCost>0?(profit/grandCost*100).toFixed(1):null;
-  const margin=net>0?(profit/net*100).toFixed(1):null;
+        <!-- ══════════════ ANALYZE ══════════════ -->
+        <div id="panel-analyze" class="panel">
 
-  const roiEl=g('c-m-roi');
-  if(hasSell&&roi!==null){roiEl.textContent=roi+'%';roiEl.className='metric-val'+(+roi>0?' glow-green':+roi<0?' glow-red':'');}
-  else{roiEl.textContent='—';roiEl.className='metric-val';roiEl.style.color='';}
+            <div class="card">
+                <p class="card-title">📊 Preset Comparison <span class="badge badge-blue">Profit & ROI</span></p>
+                <p style="font-size:12px;color:var(--text2);margin-bottom:14px;">Compare all your saved presets side-by-side. The table shows cost, sell price, profit, and ROI for each.</p>
+                <div class="analyze-compare">
+                    <table id="analyze-preset-table">
+                        <thead>
+                            <tr>
+                                <th>Preset</th>
+                                <th>Crafts</th>
+                                <th>Cost / craft</th>
+                                <th>Sell price</th>
+                                <th>Profit</th>
+                                <th>ROI</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="analyze-preset-body">
+                            <tr><td colspan="7" style="text-align:center;color:var(--text3);padding:20px 0;">No presets saved yet.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
 
-  const pe=g('c-s-profit'),me=g('c-s-margin'),ne=g('c-s-net');
-  ne.textContent=hasSell?sv(net):'—';
-  if(hasSell){
-    pe.textContent=(profit>=0?'+':'')+Math.round(profit).toLocaleString()+' s';
-    profitColor(pe,profit);
-    me.textContent=(margin||'0')+'%';
-    me.className=+margin>0?'metric-val glow-green':+margin<0?'metric-val glow-red':'metric-val';
-  }else{
-    pe.textContent='Enter sell price';pe.className='metric-val';pe.style.color='var(--text3)';
-    me.textContent='—';me.className='metric-val';me.style.color='';
-  }
+            <div class="card">
+                <p class="card-title">📝 Profit History <span class="badge badge-green">Auto-logged</span></p>
+                <p style="font-size:12px;color:var(--text2);margin-bottom:14px;">Every time you log a profitable craft, it appears here. Your personal record of what's been worth crafting.</p>
+                <div class="history-table-wrap">
+                    <table id="history-table" style="min-width:400px;">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Item</th>
+                                <th>Cost</th>
+                                <th>Sell price</th>
+                                <th>Profit</th>
+                                <th>ROI</th>
+                            </tr>
+                        </thead>
+                        <tbody id="history-body">
+                            <tr><td colspan="6" class="history-empty">No profit entries logged yet. Craft something profitable and click "Log Profit"!</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+                    <button class="btn btn-danger" onclick="cClearHistory()">🗑️ Clear history</button>
+                    <button class="btn" onclick="cExportHistory()">📤 Export CSV</button>
+                </div>
+            </div>
 
-  updateSuggestions('c-',cpc,num,sellRate,cTargets);
-}
+        </div><!-- /panel-analyze -->
 
-// INIT
-renderSuggestions('u-',uTargets);
-renderSuggestions('c-',cTargets);
-uOnItemType();
-cRender();
-</script>
+    </main>
+
+    <script>
+        // ── HELPERS ──────────────────────────────────────────
+        function sv(n) { return Math.round(n).toLocaleString() + ' s'; }
+
+        function pct(n) { return (+n).toFixed(1) + '%'; }
+
+        function g(id) { return document.getElementById(id); }
+
+        function fv(id) { return parseFloat(g(id).value) || 0; }
+
+        function iv(id) { return parseInt(g(id).value) || 1; }
+
+        function switchTab(name, btn) {
+            document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.tab').forEach(t => { t.classList.remove('active');
+                t.setAttribute('aria-selected', 'false'); });
+            g('panel-' + name).classList.add('active');
+            btn.classList.add('active');
+            btn.setAttribute('aria-selected', 'true');
+            if (name === 'analyze') renderAnalyze();
+        }
+
+        function profitColor(el, profit) {
+            el.style.transition = 'color 0.3s,text-shadow 0.3s';
+            if (profit > 0) { el.className = 'metric-val glow-green'; } else if (profit < 0) { el.className =
+                    'metric-val glow-red'; } else { el.className = 'metric-val';
+                el.style.color = ''; }
+        }
+
+        function sellFeesBlock(pfx, gross, sellT, setupT, stPct, sfPct, hasSell) {
+            const stAmt = gross * sellT,
+                sfAmt = gross * setupT;
+            const total = stAmt + sfAmt,
+                net = gross - total;
+            g(pfx + 'sf-rev').textContent = hasSell ? sv(gross) : '—';
+            g(pfx + 'sf-strate').textContent = hasSell ? pct(stPct) : '—';
+            g(pfx + 'sf-stamt').textContent = hasSell ? '-' + sv(stAmt) : '—';
+            g(pfx + 'sf-sfrate').textContent = hasSell ? pct(sfPct) : '—';
+            g(pfx + 'sf-sfamt').textContent = hasSell ? '-' + sv(sfAmt) : '—';
+            g(pfx + 'sf-trate').textContent = hasSell ? pct(stPct + sfPct) : '—';
+            g(pfx + 'sf-tamt').textContent = hasSell ? '-' + sv(total) : '—';
+            g(pfx + 'sf-net').textContent = hasSell ? sv(net) : '—';
+            return { net, total };
+        }
+
+        // ── ICONS ─────────────────────────────────────────────
+        function iconUrl(matKey, tier, size = 40) {
+            return `https://render.albiononline.com/v1/item/T${tier}_${matKey}.png?size=${size}`;
+        }
+
+        function iconImg(matKey, tier, size = 40, style = '') {
+            return `<img src="${iconUrl(matKey,tier,size)}" width="${size}" height="${size}" alt="" style="image-rendering:pixelated;${style}" onerror="this.style.display='none'">`;
+        }
+
+        // ── UPGRADE ──────────────────────────────────────────
+        const U_PRESETS = { head: 96, boots: 96, cape: 96, offhand: 96, bag: 192, chest: 192, weapon: 288 };
+
+        function uOnItemType() {
+            const t = g('u-itemType').value;
+            if (t && U_PRESETS[t]) {
+                g('u-runesQty').value = U_PRESETS[t];
+                g('u-soulsQty').value = U_PRESETS[t];
+                g('u-runesHint').textContent = 'Fixed for ' + t;
+                g('u-soulsHint').textContent = 'Fixed for ' + t;
+            } else {
+                g('u-runesHint').textContent = 'Custom value';
+                g('u-soulsHint').textContent = 'Custom value';
+            }
+            uCalc();
+        }
+
+        function uCalc() {
+            const num = iv('u-num'),
+                itemBase = fv('u-buyPrice'),
+                sell = fv('u-sellPrice');
+            const buyT = fv('u-buyTax') / 100,
+                sellT = fv('u-sellTax') / 100,
+                setupT = fv('u-setupFee') / 100;
+            const stPct = fv('u-sellTax'),
+                sfPct = fv('u-setupFee');
+            const rN = fv('u-runesQty'),
+                rP = fv('u-runePrice');
+            const sN = fv('u-soulsQty'),
+                sP = fv('u-soulPrice');
+            const rlN = fv('u-relicsQty'),
+                rlP = fv('u-relicPrice');
+
+            const mats = [
+                { label: 'T4.0 item', base: itemBase, qty: num },
+                { label: `Runes (${rN}×${rP})`, base: rN * rP, qty: rN * num },
+                { label: `Souls (${sN}×${sP})`, base: sN * sP, qty: sN * num },
+            ];
+            if (rlN > 0 || rlP > 0) mats.push({ label: `Relics (${rlN}×${rlP})`, base: rlN * rlP, qty: rlN * num });
+
+            let gBase = 0,
+                gTax = 0,
+                pi = '',
+                tm = '';
+            mats.forEach(m => {
+                const tax = m.base * buyT,
+                    total = m.base + tax;
+                pi +=
+                    `<tr><td>${m.label}</td><td>${sv(m.base)}</td><td class="tax-cell">+${sv(tax)}</td><td>${sv(total)}</td></tr>`;
+                tm +=
+                    `<tr><td>${m.label.split('(')[0].trim()}</td><td>${m.qty.toLocaleString()}</td><td>${sv(m.base*num)}</td><td>${sv(total*num)}</td></tr>`;
+                gBase += m.base * num;
+                gTax += tax * num;
+            });
+            const grandCost = gBase + gTax,
+                cpi = grandCost / num;
+            pi += `<tr class="total-row"><td colspan="3">Total per item</td><td>${sv(cpi)}</td></tr>`;
+            tm +=
+                `<tr class="total-row"><td colspan="2">Total buying tax</td><td colspan="2" class="tax-cell" style="text-align:right">${sv(gTax)}</td></tr>`;
+            g('u-perItemBody').innerHTML = pi;
+            g('u-totalMatsBody').innerHTML = tm;
+
+            const sellRate = sellT + setupT;
+            const bep = sellRate < 1 ? cpi / (1 - sellRate) : 0;
+            g('u-m-cpi').textContent = sv(cpi);
+            g('u-m-bep').textContent = sv(Math.ceil(bep));
+            g('u-s-cost').textContent = sv(grandCost);
+
+            const hasSell = sell > 0,
+                gross = sell * num;
+            const { net } = sellFeesBlock('u-', gross, sellT, setupT, stPct, sfPct, hasSell);
+            const profit = net - grandCost;
+            const roi = grandCost > 0 ? (profit / grandCost * 100).toFixed(1) : null;
+            const margin = net > 0 ? (profit / net * 100).toFixed(1) : null;
+
+            const roiEl = g('u-m-roi');
+            if (hasSell && roi !== null) { roiEl.textContent = roi + '%';
+                roiEl.className = 'metric-val' + (+roi > 0 ? ' glow-green' : +roi < 0 ? ' glow-red' : ''); } else { roiEl
+                    .textContent = '—';
+                roiEl.className = 'metric-val';
+                roiEl.style.color = ''; }
+
+            const pe = g('u-s-profit'),
+                me = g('u-s-margin');
+            if (hasSell) {
+                pe.textContent = (profit >= 0 ? '+' : '') + Math.round(profit).toLocaleString() + ' s';
+                profitColor(pe, profit);
+                me.textContent = (margin || '0') + '%';
+                me.className = +margin > 0 ? 'metric-val glow-green' : +margin < 0 ? 'metric-val glow-red' : 'metric-val';
+            } else {
+                pe.textContent = 'Enter sell price';
+                pe.className = 'metric-val';
+                pe.style.color = 'var(--text3)';
+                me.textContent = '—';
+                me.className = 'metric-val';
+                me.style.color = '';
+            }
+        }
+
+        // ── MARKET BOARD ─────────────────────────────────────
+        const BOARD_KEY = 'albionCalc_board';
+        const BOARD_MATS = [
+            { key: 'PLANKS', label: 'Planks' },
+            { key: 'METALBAR', label: 'Metal Bars' },
+            { key: 'STONEBLOCK', label: 'Stone Blocks' },
+            { key: 'LEATHER', label: 'Leather' },
+            { key: 'CLOTH', label: 'Cloth' },
+        ];
+        const BOARD_TIERS = [4, 5, 6, 7, 8];
+
+        function boardLoad() { try { return JSON.parse(localStorage.getItem(BOARD_KEY) || '{}'); } catch { return {}; } }
+
+        function boardSave(data) { localStorage.setItem(BOARD_KEY, JSON.stringify(data)); }
+
+        function boardGetPrice(bk) { const d = boardLoad(); return d[bk] || 0; }
+
+        function boardKeyLabel(bk) {
+            if (!bk) return '';
+            const [mk, tk] = bk.split('_T');
+            const mat = BOARD_MATS.find(m => m.key === mk);
+            return (mat ? mat.label : '?') + ' T' + tk;
+        }
+
+        function boardRender() {
+            const data = boardLoad();
+            g('board-tbody').innerHTML = BOARD_MATS.map(mat => `
+            <tr>
+              <td style="padding:6px 0;">
+                <div style="display:flex;align-items:center;gap:8px;">
+                  ${iconImg(mat.key,4,32,'border-radius:4px;')}
+                  <span style="color:var(--text);font-weight:500;">${mat.label}</span>
+                </div>
+              </td>
+              ${BOARD_TIERS.map(t=>{
+                const bk=`${mat.key}_T${t}`;
+                const val=data[bk]||'';
+                return`<td style="padding:4px 6px 4px 0;">
+                  <div style="display:flex;align-items:center;gap:4px;">
+                    ${iconImg(mat.key,t,20,'border-radius:3px;opacity:0.7;')}
+                    <input type="number" class="board-input" data-bk="${bk}" value="${val}" min="0" placeholder="—"
+                      style="width:100%;min-width:72px;padding:6px 8px;background:var(--bg3);border:0.5px solid var(--border2);border-radius:var(--radius-sm);font-size:13px;font-family:'Space Grotesk',sans-serif;color:var(--text);text-align:right;">
+                  </div>
+                </td>`;
+              }).join('')}
+            </tr>`).join('');
+
+            g('board-tbody').querySelectorAll('.board-input').forEach(inp => {
+                inp.addEventListener('input', () => {
+                    const data = boardLoad();
+                    const v = parseFloat(inp.value) || 0;
+                    if (v > 0) data[inp.dataset.bk] = v;
+                    else delete data[inp.dataset.bk];
+                    boardSave(data);
+                    cRender();
+                    cUpdateBanner();
+                });
+                inp.addEventListener('focus', () => { inp.style.borderColor = 'var(--blue)';
+                    inp.style.boxShadow = '0 0 0 3px rgba(91,156,246,0.15)'; });
+                inp.addEventListener('blur', () => { inp.style.borderColor = '';
+                    inp.style.boxShadow = ''; });
+            });
+        }
+
+        // ── CRAFTING ─────────────────────────────────────────
+        let cMats = [{ name: 'Material 1', qty: 1, price: 0 }, { name: 'Material 2', qty: 1, price: 0 }];
+        const COLORS = ['#c8a84b', '#5b9cf6', '#4caf7d', '#e09a4a', '#c46af0', '#e05c4a', '#64b5f6', '#a5d6a7'];
+        let cLastCpc = 0;
+        let cLastProfit = 0;
+        let cLastRoi = 0;
+        let cLastSell = 0;
+        let cLastNet = 0;
+        let cLastGross = 0;
+        let cLastGrandCost = 0;
+
+        // ── Item lookup ──
+        const COMMON_ITEMS = [
+            // Bags
+            { id: 'T4_BAG', label: 'T4 Bag' },
+            { id: 'T5_BAG', label: 'T5 Bag' },
+            { id: 'T6_BAG', label: 'T6 Bag' },
+            { id: 'T7_BAG', label: 'T7 Bag' },
+            { id: 'T8_BAG', label: 'T8 Bag' },
+            // Chests
+            { id: 'T4_CHEST', label: 'T4 Chest' },
+            { id: 'T5_CHEST', label: 'T5 Chest' },
+            { id: 'T6_CHEST', label: 'T6 Chest' },
+            { id: 'T7_CHEST', label: 'T7 Chest' },
+            { id: 'T8_CHEST', label: 'T8 Chest' },
+            // Helmets
+            { id: 'T4_HEAD', label: 'T4 Helmet' },
+            { id: 'T5_HEAD', label: 'T5 Helmet' },
+            { id: 'T6_HEAD', label: 'T6 Helmet' },
+            { id: 'T7_HEAD', label: 'T7 Helmet' },
+            { id: 'T8_HEAD', label: 'T8 Helmet' },
+            // Boots
+            { id: 'T4_BOOTS', label: 'T4 Boots' },
+            { id: 'T5_BOOTS', label: 'T5 Boots' },
+            { id: 'T6_BOOTS', label: 'T6 Boots' },
+            { id: 'T7_BOOTS', label: 'T7 Boots' },
+            { id: 'T8_BOOTS', label: 'T8 Boots' },
+            // Capes
+            { id: 'T4_CAPE', label: 'T4 Cape' },
+            { id: 'T5_CAPE', label: 'T5 Cape' },
+            { id: 'T6_CAPE', label: 'T6 Cape' },
+            { id: 'T7_CAPE', label: 'T7 Cape' },
+            { id: 'T8_CAPE', label: 'T8 Cape' },
+            // Offhands
+            { id: 'T4_OFFHAND', label: 'T4 Offhand' },
+            { id: 'T5_OFFHAND', label: 'T5 Offhand' },
+            { id: 'T6_OFFHAND', label: 'T6 Offhand' },
+            { id: 'T7_OFFHAND', label: 'T7 Offhand' },
+            { id: 'T8_OFFHAND', label: 'T8 Offhand' },
+            // Weapons (a few examples)
+            { id: 'T4_SWORD', label: 'T4 Sword' },
+            { id: 'T5_SWORD', label: 'T5 Sword' },
+            { id: 'T6_SWORD', label: 'T6 Sword' },
+            { id: 'T4_BOW', label: 'T4 Bow' },
+            { id: 'T5_BOW', label: 'T5 Bow' },
+            { id: 'T6_BOW', label: 'T6 Bow' },
+            { id: 'T4_STAFF', label: 'T4 Staff' },
+            { id: 'T5_STAFF', label: 'T5 Staff' },
+            { id: 'T6_STAFF', label: 'T6 Staff' },
+            { id: 'T4_DAGGER', label: 'T4 Dagger' },
+            { id: 'T5_DAGGER', label: 'T5 Dagger' },
+            { id: 'T6_DAGGER', label: 'T6 Dagger' },
+            { id: 'T4_AXE', label: 'T4 Axe' },
+            { id: 'T5_AXE', label: 'T5 Axe' },
+            { id: 'T6_AXE', label: 'T6 Axe' },
+            { id: 'T4_HAMMER', label: 'T4 Hammer' },
+            { id: 'T5_HAMMER', label: 'T5 Hammer' },
+            { id: 'T6_HAMMER', label: 'T6 Hammer' },
+            { id: 'T4_QUARTERSTAFF', label: 'T4 Quarterstaff' },
+            { id: 'T5_QUARTERSTAFF', label: 'T5 Quarterstaff' },
+            { id: 'T6_QUARTERSTAFF', label: 'T6 Quarterstaff' },
+        ];
+
+        let cLookupItems = [];
+
+        function cInitLookup() {
+            const input = g('c-itemLookup');
+            const sugg = g('c-itemSuggestions');
+
+            input.addEventListener('input', () => {
+                const q = input.value.trim().toUpperCase();
+                if (!q) { sugg.classList.remove('show');
+                    cLookupItems = []; return; }
+                const matches = COMMON_ITEMS.filter(it => it.id.includes(q) || it.label.toUpperCase().includes(q));
+                cLookupItems = matches;
+                if (matches.length > 0) {
+                    sugg.innerHTML = matches.map(it =>
+                        `<div class="sug-item" data-id="${it.id}">${it.label} <span class="sug-id">${it.id}</span></div>`
+                        ).join('');
+                    sugg.classList.add('show');
+                    sugg.querySelectorAll('.sug-item').forEach(el => {
+                        el.addEventListener('click', () => {
+                            input.value = el.dataset.id;
+                            sugg.classList.remove('show');
+                            cFetchItem();
+                        });
+                        el.addEventListener('mouseenter', () => el.classList.add('active'));
+                        el.addEventListener('mouseleave', () => el.classList.remove('active'));
+                    });
+                } else {
+                    sugg.classList.remove('show');
+                }
+            });
+
+            input.addEventListener('blur', () => {
+                setTimeout(() => sugg.classList.remove('show'), 200);
+            });
+
+            input.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') { e.preventDefault();
+                    cFetchItem(); }
+                if (e.key === 'Escape') { sugg.classList.remove('show');
+                    input.blur(); }
+            });
+        }
+
+        function cFetchItem() {
+            const id = g('c-itemLookup').value.trim().toUpperCase();
+            if (!id) { cSetLookupStatus('Enter an item ID', ''); return; }
+            const status = g('c-lookupStatus');
+            status.textContent = '⏳ Fetching recipe for ' + id + '…';
+            status.className = 'item-lookup-status loading';
+
+            const url = `https://gameinfo.albiononline.com/api/gameinfo/items/${id}/data`;
+
+            fetch(url)
+                .then(res => {
+                    if (!res.ok) throw new Error('HTTP ' + res.status);
+                    return res.json();
+                })
+                .then(data => {
+                    // Parse crafting requirements
+                    const reqs = cParseRecipe(data);
+                    if (!reqs || reqs.length === 0) {
+                        cSetLookupStatus('⚠️ No crafting recipe found for ' + id, 'error');
+                        return;
+                    }
+                    // Populate materials
+                    cMats = reqs.map((r, i) => {
+                        const boardKey = r.itemId; // e.g. T4_CLOTH
+                        // Find if this material has a board price
+                        let price = 0;
+                        let boardKeyFull = null;
+                        // Check if board has this material at this tier
+                        const matKey = r.itemId.split('_')[1] || r.itemId;
+                        const tierMatch = r.itemId.match(/T(\d+)/);
+                        const tier = tierMatch ? parseInt(tierMatch[1]) : 4;
+                        // Try to find matching board entry
+                        const boardMat = BOARD_MATS.find(m => matKey.includes(m.key) || m.key.includes(matKey));
+                        if (boardMat) {
+                            const bk = boardMat.key + '_T' + tier;
+                            const bPrice = boardGetPrice(bk);
+                            if (bPrice > 0) { price = bPrice;
+                                boardKeyFull = bk; }
+                        }
+                        return {
+                            name: r.itemId,
+                            qty: r.quantity || 1,
+                            price: price,
+                            boardKey: boardKeyFull,
+                            _recipeId: r.itemId,
+                        };
+                    });
+                    // Set item name
+                    const label = COMMON_ITEMS.find(it => it.id === id);
+                    g('c-name').value = label ? label.label : id;
+                    cRender();
+                    cCalc();
+                    cUpdateBanner();
+                    cSetLookupStatus(`✅ Loaded recipe for ${id} — ${reqs.length} ingredients`, 'success');
+                })
+                .catch(err => {
+                    cSetLookupStatus('❌ Error: ' + err.message + ' — try another item ID', 'error');
+                    console.warn('Fetch error:', err);
+                });
+        }
+
+        function cParseRecipe(data) {
+            // Try different possible structures
+            let reqs = [];
+
+            // Structure 1: craftingRequirements array
+            if (data.craftingRequirements && Array.isArray(data.craftingRequirements)) {
+                reqs = data.craftingRequirements;
+            }
+            // Structure 2: craftingRequirements object with itemId keys
+            else if (data.craftingRequirements && typeof data.craftingRequirements === 'object') {
+                reqs = Object.entries(data.craftingRequirements).map(([itemId, quantity]) => ({ itemId, quantity }));
+            }
+            // Structure 3: requirements array
+            else if (data.requirements && Array.isArray(data.requirements)) {
+                reqs = data.requirements;
+            }
+            // Structure 4: ingredients array
+            else if (data.ingredients && Array.isArray(data.ingredients)) {
+                reqs = data.ingredients;
+            }
+            // Structure 5: raw data might have a 'craft' field
+            else if (data.craft && data.craft.requirements) {
+                if (Array.isArray(data.craft.requirements)) reqs = data.craft.requirements;
+                else if (typeof data.craft.requirements === 'object') {
+                    reqs = Object.entries(data.craft.requirements).map(([itemId, quantity]) => ({ itemId, quantity }));
+                }
+            }
+
+            // Normalize: ensure each has itemId and quantity
+            return reqs.map(r => {
+                const itemId = r.itemId || r.id || r.item || r.key || '';
+                const quantity = r.quantity || r.qty || r.count || 1;
+                return { itemId: String(itemId), quantity: Number(quantity) };
+            }).filter(r => r.itemId && r.quantity > 0);
+        }
+
+        function cSetLookupStatus(msg, cls) {
+            const el = g('c-lookupStatus');
+            el.textContent = msg;
+            el.className = 'item-lookup-status' + (cls ? ' ' + cls : '');
+        }
+
+        function cClearLookup() {
+            g('c-itemLookup').value = '';
+            g('c-itemSuggestions').classList.remove('show');
+            cSetLookupStatus('Type an item ID to fetch recipe', '');
+        }
+
+        // ── Crafting core ──
+        function cSyncReturn(src) {
+            if (src === 'slider') {
+                const v = g('c-returnSlider').value;
+                g('c-returnInput').value = v;
+                g('c-returnDisplay').textContent = parseFloat(v).toFixed(1) + '%';
+            } else {
+                const v = Math.min(100, Math.max(0, fv('c-returnInput')));
+                g('c-returnSlider').value = v;
+                g('c-returnDisplay').textContent = v.toFixed(1) + '%';
+            }
+            cCalc();
+            cUpdateBanner();
+        }
+
+        let cBpSelected = BOARD_MATS[0].key;
+
+        function cRenderPicker() {
+            const el = g('c-bpMatGrid');
+            if (!el) return;
+            el.innerHTML = BOARD_MATS.map(mat => {
+                const sel = mat.key === cBpSelected;
+                return `<button data-mat="${mat.key}" onclick="cBpSelect('${mat.key}')"
+              style="display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 10px;background:${sel?'rgba(91,156,246,0.15)':'var(--bg4)'};border:0.5px solid ${sel?'rgba(91,156,246,0.5)':'var(--border)'};border-radius:var(--radius-sm);cursor:pointer;transition:all 0.15s;min-width:64px;">
+              <img src="${iconUrl(mat.key,4,36)}" width="36" height="36" style="image-rendering:pixelated;border-radius:4px;" onerror="this.style.display='none'">
+              <span style="font-size:10px;font-weight:600;color:${sel?'var(--blue)':'var(--text2)'};">${mat.label}</span>
+            </button>`;
+            }).join('');
+        }
+
+        function cBpSelect(key) { cBpSelected = key;
+            cRenderPicker(); }
+
+        function cTogglePicker() {
+            const p = g('c-boardPicker');
+            const open = p.style.display === 'none';
+            p.style.display = open ? 'block' : 'none';
+            if (open) cRenderPicker();
+        }
+
+        function cAddFromBoard() {
+            const tier = g('c-bpTier').value;
+            const qty = parseInt(g('c-bpQty').value) || 1;
+            const bk = cBpSelected + '_T' + tier;
+            cMats.push({ name: boardKeyLabel(bk), qty, price: 0, boardKey: bk });
+            g('c-boardPicker').style.display = 'none';
+            cRender();
+            cCalc();
+            cUpdateBanner();
+        }
+
+        function cRender() {
+            g('c-matsList').innerHTML = cMats.map((m, i) => {
+                const linked = !!m.boardKey;
+                const price = linked ? boardGetPrice(m.boardKey) : (m.price || 0);
+                const [mk, tk] = linked ? m.boardKey.split('_T') : [];
+                const iconHtml = linked ? iconImg(mk, tk, 24, 'border-radius:3px;vertical-align:middle;margin-right:4px;') :
+                    '';
+                const color = COLORS[i % COLORS.length];
+                const linkedBadge = linked ? `<span class="badge badge-blue" style="font-size:9px;">🔗 Board</span>` : '';
+                const unlinkBtn = linked ?
+                    `<button class="btn" onclick="cUnlink(${i})" title="Unlink from board" style="font-size:11px;padding:6px 8px;color:var(--blue);">🔗</button>` :
+                    '';
+                const removeBtn = cMats.length > 1 ?
+                    `<button class="btn btn-danger" onclick="cRmv(${i})" aria-label="Remove">✕</button>` :
+                    '<div style="width:36px"></div>';
+                const borderStyle = linked ? 'border-color:rgba(91,156,246,0.3);' : '';
+                const nameVal = (linked ? (boardKeyLabel(m.boardKey)) : m.name).replace(/"/g, '&quot;');
+                return `<div class="mat-row" style="${borderStyle}">
+              <div>
+                <label style="display:flex;align-items:center;gap:5px;">
+                  <span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${color};flex-shrink:0;"></span>
+                  Name ${linkedBadge}
+                </label>
+                ${linked
+                  ?`<div style="display:flex;align-items:center;gap:6px;padding:8px 10px;background:var(--bg3);border:0.5px solid rgba(91,156,246,0.25);border-radius:var(--radius-sm);min-height:38px;">${iconHtml}<span style="color:var(--blue);font-size:13px;font-weight:500;">${nameVal}</span></div>`
+                  :`<input type="text" value="${nameVal}" oninput="cUpd(${i},'name',this.value)">`
+                }
+              </div>
+              <div><label>Qty to buy</label><input type="number" value="${m.qty}" min="0" oninput="cUpd(${i},'qty',+this.value)"></div>
+              <div><label>Price each ${linked?'<span style="font-size:10px;color:var(--text3);">(edit to override)</span>':''}</label>
+                <input type="number" value="${price}" min="0" style="${linked?'color:var(--blue);':''}" oninput="cUpdPrice(${i},+this.value)" ${linked?'title="Linked to board — edit to override"':''}>
+              </div>
+              <div style="padding-bottom:2px;display:flex;gap:4px;">${unlinkBtn}${removeBtn}</div>
+            </div>`;
+            }).join('');
+            cCalc();
+            cUpdateBanner();
+        }
+
+        function cUpdPrice(i, v) {
+            if (cMats[i].boardKey) delete cMats[i].boardKey;
+            cMats[i].price = v;
+            cCalc();
+            cUpdateBanner();
+        }
+
+        function cUnlink(i) { delete cMats[i].boardKey;
+            cMats[i].price = 0;
+            cRender(); }
+
+        function cAddMat() { cMats.push({ name: 'Material ' + (cMats.length + 1), qty: 1, price: 0 });
+            cRender(); }
+
+        function cRmv(i) { cMats.splice(i, 1);
+            cRender(); }
+
+        function cUpd(i, k, v) { cMats[i][k] = v;
+            cCalc();
+            cUpdateBanner(); }
+
+        function cCalc() {
+            const num = iv('c-num'),
+                sell = fv('c-sellPrice');
+            const buyT = fv('c-buyTax') / 100,
+                sellT = fv('c-sellTax') / 100,
+                setupT = fv('c-setupFee') / 100;
+            const stPct = fv('c-sellTax'),
+                sfPct = fv('c-setupFee');
+            const returnRate = Math.min(100, Math.max(0, fv('c-returnInput'))) / 100;
+
+            let gBase = 0,
+                gTax = 0,
+                savingsTotal = 0,
+                pc = '',
+                tm = '';
+            const matCosts = [];
+            cMats.forEach((m, i) => {
+                const qty = m.qty || 0;
+                const price = m.boardKey ? boardGetPrice(m.boardKey) : (m.price || 0);
+                const fullBase = qty * price;
+                const fullTax = fullBase * buyT;
+                const fullCost = fullBase + fullTax;
+                const returnedVal = fullBase * returnRate;
+                const netCost = fullCost - returnedVal;
+                savingsTotal += returnedVal * num;
+                matCosts.push({ name: m.name, cost: netCost * num, color: COLORS[i % COLORS.length] });
+
+                pc +=
+                    `<tr><td>${m.name}</td><td>${qty.toLocaleString()}</td><td>${sv(fullBase)}</td><td class="tax-cell">+${sv(fullTax)}</td><td>${sv(netCost)}</td></tr>`;
+                tm +=
+                    `<tr><td>${m.name}</td><td>${(qty*num).toLocaleString()}</td><td>${sv(fullBase*num)}</td><td>${sv(netCost*num)}</td></tr>`;
+                gBase += netCost * num;
+                gTax += fullTax * num;
+            });
+
+            const grandCost = gBase;
+            const cpc = grandCost / num;
+            cLastCpc = cpc;
+            cLastGrandCost = grandCost;
+
+            pc += `<tr class="total-row"><td colspan="4">Total per craft (net after return)</td><td>${sv(cpc)}</td></tr>`;
+            tm +=
+                `<tr class="total-row"><td colspan="2">Return savings</td><td colspan="2" class="tax-cell" style="text-align:right;color:var(--green)!important">-${sv(savingsTotal)}</td></tr>`;
+            g('c-perCraftBody').innerHTML = pc;
+            g('c-totalMatsBody').innerHTML = tm;
+
+            // Cost breakdown bar
+            const barWrap = g('c-cost-bar-wrap');
+            if (grandCost > 0 && matCosts.length > 1) {
+                barWrap.style.display = 'block';
+                g('c-cost-bar').innerHTML = matCosts.map(m =>
+                    `<div class="cost-bar-seg" style="width:${(m.cost/grandCost*100).toFixed(1)}%;background:${m.color};" title="${m.name}: ${(m.cost/grandCost*100).toFixed(1)}%"></div>`
+                    ).join('');
+                g('c-cost-legend').innerHTML = matCosts.map(m =>
+                    `<div class="cost-legend-item"><div class="cost-legend-dot" style="background:${m.color};"></div><span>${m.name} <span style="color:var(--text3);">${(m.cost/grandCost*100).toFixed(0)}%</span></span></div>`
+                    ).join('');
+            } else { barWrap.style.display = 'none'; }
+
+            const sellRate = sellT + setupT;
+            const bep = sellRate < 1 ? cpc / (1 - sellRate) : 0;
+
+            g('c-m-cpc').textContent = sv(cpc);
+            g('c-m-bep').textContent = sv(Math.ceil(bep));
+            g('c-m-savings').textContent = returnRate > 0 ? sv(savingsTotal / num) + ' /craft' : '—';
+            g('c-s-cost').textContent = sv(grandCost);
+
+            const budget = fv('c-budget');
+            const affordEl = g('c-m-afford'),
+                affordSub = g('c-m-afford-sub');
+            if (budget > 0 && cpc > 0) {
+                const canAfford = Math.floor(budget / cpc);
+                affordEl.textContent = canAfford.toLocaleString() + ' craft' + (canAfford !== 1 ? 's' : '');
+                affordEl.className = 'metric-val' + (canAfford > 0 ? ' glow-green' : ' glow-red');
+                const spent = canAfford * cpc;
+                const leftover = budget - spent;
+                affordSub.textContent = `Costs ${sv(spent)} · ${sv(Math.round(leftover))} left over`;
+            } else {
+                affordEl.textContent = '—';
+                affordEl.className = 'metric-val';
+                affordSub.textContent = '';
+            }
+
+            const hasSell = sell > 0,
+                gross = sell * num;
+            cLastGross = gross;
+            const { net, total: feesTotal } = sellFeesBlock('c-', gross, sellT, setupT, stPct, sfPct, hasSell);
+            cLastNet = net;
+            const profit = net - grandCost;
+            cLastProfit = profit;
+            const roi = grandCost > 0 ? (profit / grandCost * 100).toFixed(1) : null;
+            cLastRoi = roi !== null ? parseFloat(roi) : 0;
+            cLastSell = sell;
+            const margin = net > 0 ? (profit / net * 100).toFixed(1) : null;
+
+            const roiEl = g('c-m-roi');
+            if (hasSell && roi !== null) { roiEl.textContent = roi + '%';
+                roiEl.className = 'metric-val' + (+roi > 0 ? ' glow-green' : +roi < 0 ? ' glow-red' : ''); } else { roiEl
+                    .textContent = '—';
+                roiEl.className = 'metric-val';
+                roiEl.style.color = ''; }
+
+            const pe = g('c-s-profit'),
+                me = g('c-s-margin'),
+                ne = g('c-s-net');
+            ne.textContent = hasSell ? sv(net) : '—';
+
+            // Show/hide log profit button
+            const logBtn = g('c-logProfitBtn');
+            if (hasSell && profit > 0) {
+                logBtn.style.display = 'inline-flex';
+                logBtn.textContent = '📝 Log Profit (+' + Math.round(profit).toLocaleString() + ' s)';
+            } else if (hasSell && profit <= 0) {
+                logBtn.style.display = 'inline-flex';
+                logBtn.textContent = '📝 Not profitable';
+                logBtn.style.opacity = '0.5';
+                logBtn.style.cursor = 'default';
+            } else {
+                logBtn.style.display = 'none';
+            }
+
+            if (hasSell) {
+                pe.textContent = (profit >= 0 ? '+' : '') + Math.round(profit).toLocaleString() + ' s';
+                profitColor(pe, profit);
+                me.textContent = (margin || '0') + '%';
+                me.className = +margin > 0 ? 'metric-val glow-green' : +margin < 0 ? 'metric-val glow-red' : 'metric-val';
+
+                // Profit bar
+                const pbWrap = g('c-profit-bar-wrap');
+                pbWrap.style.display = 'block';
+                const costPct = Math.min(100, (grandCost / gross * 100)).toFixed(1);
+                const feesPct = Math.min(100, (feesTotal / gross * 100)).toFixed(1);
+                const profitPct = Math.max(0, (profit / gross * 100)).toFixed(1);
+                g('c-profit-bar').innerHTML = `
+              <div style="width:${costPct}%;background:var(--red);height:100%;" title="Cost ${costPct}%"></div>
+              <div style="width:${feesPct}%;background:var(--orange);height:100%;" title="Fees ${feesPct}%"></div>
+              ${profit>0?`<div style="width:${profitPct}%;background:var(--green);height:100%;" title="Profit ${profitPct}%"></div>`:''}
+            `;
+                g('c-profit-bar-label').textContent =
+                    `Cost ${costPct}% · Fees ${feesPct}%${profit>0?' · Profit '+profitPct+'%':' · Loss'}`;
+            } else {
+                pe.textContent = 'Enter sell price';
+                pe.className = 'metric-val';
+                pe.style.color = 'var(--text3)';
+                me.textContent = '—';
+                me.className = 'metric-val';
+                me.style.color = '';
+                const pbWrap = g('c-profit-bar-wrap');
+                if (pbWrap) pbWrap.style.display = 'none';
+            }
+        }
+
+        // ── Quick banner ──
+        function cUpdateBanner() {
+            const banner = g('quickBanner');
+            const profit = cLastProfit;
+            const roi = cLastRoi;
+            const bep = g('c-m-bep').textContent;
+            const sell = cLastSell;
+
+            const pEl = g('qb-profit');
+            const roiEl = g('qb-roi');
+            const bepEl = g('qb-bep');
+            const badge = g('qb-badge');
+            const icon = g('qb-icon');
+
+            if (sell > 0 && cLastGrandCost > 0) {
+                pEl.textContent = (profit >= 0 ? '+' : '') + Math.round(profit).toLocaleString() + ' s';
+                pEl.className = 'qb-value' + (profit > 0 ? ' glow-green' : profit < 0 ? ' glow-red' : '');
+                roiEl.textContent = 'ROI ' + (roi !== null ? roi.toFixed(1) + '%' : '—');
+                roiEl.className = profit > 0 ? 'glow-green' : profit < 0 ? 'glow-red' : '';
+                bepEl.textContent = 'Break-even ' + bep;
+                bepEl.style.color = 'var(--text3)';
+
+                if (profit > 0) {
+                    banner.className = 'quick-banner positive';
+                    badge.textContent = '✅ Profitable!';
+                    badge.style.color = 'var(--green)';
+                    badge.style.background = 'var(--green-bg)';
+                    icon.textContent = '📈';
+                } else if (profit < 0) {
+                    banner.className = 'quick-banner negative';
+                    badge.textContent = '❌ Loss';
+                    badge.style.color = 'var(--red)';
+                    badge.style.background = 'var(--red-bg)';
+                    icon.textContent = '📉';
+                } else {
+                    banner.className = 'quick-banner neutral';
+                    badge.textContent = '⚖️ Break-even';
+                    badge.style.color = 'var(--text2)';
+                    badge.style.background = 'var(--bg4)';
+                    icon.textContent = '⚖️';
+                }
+            } else {
+                pEl.textContent = '—';
+                pEl.className = 'qb-value';
+                pEl.style.color = 'var(--text3)';
+                roiEl.textContent = 'ROI —';
+                roiEl.className = '';
+                bepEl.textContent = 'Break-even ' + bep;
+                bepEl.style.color = 'var(--text3)';
+                banner.className = 'quick-banner neutral';
+                badge.textContent = 'Enter sell price';
+                badge.style.color = 'var(--text3)';
+                badge.style.background = 'var(--bg4)';
+                icon.textContent = '📊';
+            }
+        }
+
+        // ── Profit History ──────────────────────────────────
+        const HISTORY_KEY = 'albionCalc_history';
+
+        function cLoadHistory() {
+            try { return JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]'); } catch { return []; }
+        }
+
+        function cSaveHistory(data) { localStorage.setItem(HISTORY_KEY, JSON.stringify(data)); }
+
+        function cLogProfit() {
+            if (cLastProfit <= 0 || cLastSell <= 0) return;
+            const history = cLoadHistory();
+            const entry = {
+                item: g('c-name').value || 'Crafted item',
+                cost: Math.round(cLastGrandCost),
+                sellPrice: Math.round(cLastSell),
+                profit: Math.round(cLastProfit),
+                roi: cLastRoi,
+                date: new Date().toISOString(),
+                timestamp: Date.now(),
+                qty: iv('c-num'),
+            };
+            history.unshift(entry);
+            if (history.length > 500) history.pop(); // limit
+            cSaveHistory(history);
+            g('c-logProfitBtn').textContent = '✅ Logged!';
+            g('c-logProfitBtn').style.opacity = '0.7';
+            setTimeout(() => {
+                const btn = g('c-logProfitBtn');
+                if (btn) { btn.style.opacity = '1';
+                    btn.textContent = '📝 Log Profit'; }
+            }, 2000);
+            renderHistory();
+        }
+
+        function cClearHistory() {
+            if (confirm('Delete all profit history entries?')) {
+                cSaveHistory([]);
+                renderHistory();
+                renderAnalyze();
+            }
+        }
+
+        function cExportHistory() {
+            const history = cLoadHistory();
+            if (!history.length) { alert('No history to export.'); return; }
+            let csv = 'Date,Item,Cost,Sell Price,Profit,ROI,Quantity\n';
+            history.forEach(e => {
+                csv +=
+                    `${e.date},${e.item},${e.cost},${e.sellPrice},${e.profit},${e.roi.toFixed(1)}%,${e.qty||1}\n`;
+            });
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'albion_profit_history.csv';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function renderHistory() {
+            const history = cLoadHistory();
+            const body = g('history-body');
+            if (!history.length) {
+                body.innerHTML =
+                    '<tr><td colspan="6" class="history-empty">No profit entries logged yet. Craft something profitable and click "Log Profit"!</td></tr>';
+                return;
+            }
+            body.innerHTML = history.slice(0, 100).map(e => {
+                const d = new Date(e.date);
+                const dateStr = d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) + ' ' +
+                    d.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
+                const profitClass = e.profit > 0 ? 'glow-green' : 'glow-red';
+                return `<tr>
+              <td style="font-size:12px;color:var(--text3);">${dateStr}</td>
+              <td style="font-weight:500;">${e.item}</td>
+              <td>${sv(e.cost)}</td>
+              <td>${sv(e.sellPrice)}</td>
+              <td class="${profitClass}">${(e.profit>=0?'+':'')+e.profit.toLocaleString()} s</td>
+              <td style="color:${e.roi>0?'var(--green)':'var(--red)'}">${e.roi.toFixed(1)}%</td>
+            </tr>`;
+            }).join('');
+        }
+
+        // ── Analyze tab ──
+        function renderAnalyze() {
+            // Preset comparison
+            const presets = cLoadPresets();
+            const keys = Object.keys(presets);
+            const body = g('analyze-preset-body');
+
+            if (!keys.length) {
+                body.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--text3);padding:20px 0;">No presets saved yet.</td></tr>';
+            } else {
+                body.innerHTML = keys.map(k => {
+                    const p = presets[k];
+                    const cost = p.cpc || 0;
+                    const sell = p.sellPrice || 0;
+                    const profit = sell > 0 && cost > 0 ? (sell - cost) : 0;
+                    const roi = cost > 0 && sell > 0 ? ((sell - cost) / cost * 100) : 0;
+                    const qty = p.num || 1;
+                    const profitClass = profit > 0 ? 'profit-pos' : profit < 0 ? 'profit-neg' : '';
+                    const roiClass = roi > 0 ? 'profit-pos' : roi < 0 ? 'profit-neg' : '';
+                    const status = profit > 0 ? '✅' : profit < 0 ? '❌' : '⚖️';
+                    return `<tr>
+                <td style="font-weight:500;">${k}</td>
+                <td>×${qty}</td>
+                <td>${cost>0?sv(cost):'—'}</td>
+                <td>${sell>0?sv(sell):'—'}</td>
+                <td class="${profitClass}">${sell>0?(profit>=0?'+':'')+Math.round(profit).toLocaleString()+' s':'—'}</td>
+                <td class="${roiClass}">${sell>0?roi.toFixed(1)+'%':'—'}</td>
+                <td>${sell>0?status:'—'}</td>
+              </tr>`;
+                }).join('');
+            }
+
+            // History
+            renderHistory();
+        }
+
+        // ── PRESETS ──────────────────────────────────────────
+        const PRESETS_KEY = 'albionCalc_presets';
+
+        function cGetSnapshot() {
+            return {
+                name: g('c-name').value,
+                num: g('c-num').value,
+                buyTax: g('c-buyTax').value,
+                sellTax: g('c-sellTax').value,
+                setupFee: g('c-setupFee').value,
+                returnRate: g('c-returnInput').value,
+                sellPrice: g('c-sellPrice').value,
+                budget: g('c-budget').value,
+                cpc: cLastCpc,
+                mats: JSON.parse(JSON.stringify(cMats)),
+            };
+        }
+
+        function cApplySnapshot(s) {
+            g('c-name').value = s.name || '';
+            g('c-num').value = s.num || 1;
+            g('c-buyTax').value = s.buyTax || 2.5;
+            g('c-sellTax').value = s.sellTax || 8;
+            g('c-setupFee').value = s.setupFee || 2.5;
+            g('c-returnInput').value = s.returnRate || 47.9;
+            g('c-sellPrice').value = s.sellPrice || 0;
+            g('c-budget').value = s.budget || '';
+            cMats = s.mats && s.mats.length ? JSON.parse(JSON.stringify(s.mats)) : [{ name: 'Material 1', qty: 1,
+                price: 0 }];
+            cSyncReturn('input');
+            cRender();
+            cCalc();
+            cUpdateBanner();
+        }
+
+        function cLoadPresets() { try { return JSON.parse(localStorage.getItem(PRESETS_KEY) || '{}'); } catch { return {}; } }
+
+        function cSavePresets(presets) { localStorage.setItem(PRESETS_KEY, JSON.stringify(presets)); }
+
+        function cSavePreset() {
+            const pname = g('c-presetName').value.trim();
+            if (!pname) { g('c-presetName').focus(); return; }
+            const presets = cLoadPresets();
+            presets[pname] = { ...cGetSnapshot(), savedAt: Date.now() };
+            cSavePresets(presets);
+            g('c-presetName').value = '';
+            cRenderPresets();
+            renderAnalyze();
+        }
+
+        let cActivePreset = null;
+        let cRenamingKey = null;
+
+        function cLoadPreset(pname) {
+            const presets = cLoadPresets();
+            if (presets[pname]) { cApplySnapshot(presets[pname]);
+                cActivePreset = pname; }
+            cRenderPresets();
+            renderAnalyze();
+            // Scroll to results
+            g('c-sec-results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function cDeletePreset(pname) {
+            const presets = cLoadPresets();
+            delete presets[pname];
+            if (cActivePreset === pname) cActivePreset = null;
+            cSavePresets(presets);
+            cRenderPresets();
+            renderAnalyze();
+        }
+
+        function cDuplicatePreset(pname) {
+            const presets = cLoadPresets();
+            if (!presets[pname]) return;
+            let newName = 'Copy of ' + pname,
+                n = 2;
+            while (presets[newName]) newName = `Copy of ${pname} (${n++})`;
+            presets[newName] = { ...presets[pname], savedAt: Date.now() };
+            cSavePresets(presets);
+            cRenderPresets();
+            renderAnalyze();
+        }
+
+        function cOverwritePreset(pname) {
+            const presets = cLoadPresets();
+            if (!presets[pname]) return;
+            presets[pname] = { ...cGetSnapshot(), savedAt: Date.now() };
+            cSavePresets(presets);
+            cRenderPresets();
+            renderAnalyze();
+        }
+
+        function cRenamePreset(pname) {
+            cRenamingKey = pname;
+            cRenderPresets();
+            const inp = g('c-presetList').querySelector('.preset-rename-input');
+            if (inp) { inp.focus();
+                inp.select(); }
+        }
+
+        function cRenderPresets() {
+            const presets = cLoadPresets();
+            const keys = Object.keys(presets).sort((a, b) => (presets[b].savedAt || 0) - (presets[a].savedAt || 0));
+            const el = g('c-presetList');
+
+            if (!keys.length) {
+                el.className = '';
+                el.innerHTML = '<p style="font-size:12px;color:var(--text3);">No saved presets yet.</p>';
+                return;
+            }
+
+            el.className = 'preset-grid';
+            el.innerHTML = keys.map(k => {
+                const p = presets[k];
+                const date = p.savedAt ? new Date(p.savedAt).toLocaleDateString(undefined, { month: 'short',
+                    day: 'numeric' }) : '';
+                const isActive = cActivePreset === k;
+                const isRenaming = cRenamingKey === k;
+                const mats = p.mats || [];
+                const safe = k.replace(/</g, '&lt;').replace(/"/g, '&quot;');
+
+                const matIcons = mats.slice(0, 4).map((m, i) => {
+                    if (m.boardKey) {
+                        const [mk, tk] = m.boardKey.split('_T');
+                        return `<img src="${iconUrl(mk,tk,18)}" width="18" height="18" style="image-rendering:pixelated;border-radius:3px;flex-shrink:0;" onerror="this.style.display='none'">`;
+                    }
+                    return `<div style="width:18px;height:18px;border-radius:3px;background:${COLORS[i%COLORS.length]};opacity:0.75;flex-shrink:0;"></div>`;
+                }).join('');
+                const extra = mats.length > 4 ? `<span style="font-size:10px;color:var(--text3);">+${mats.length-4}</span>` :
+                    '';
+
+                const namePart = isRenaming ?
+                    `<input class="preset-rename-input" value="${safe}" data-oldkey="${safe}" style="margin-bottom:0;">` :
+                    `<div class="preset-card-name" title="${safe}">${isActive?'✓ ':''}${safe}</div>`;
+
+                const cpcText = p.cpc && p.cpc > 0 ? sv(p.cpc) : '—';
+                const statsHtml = `<div style="display:flex;gap:4px;flex-wrap:wrap;align-items:center;">
+              <span class="preset-stat">×${p.num||1}</span>
+              <span class="preset-stat" title="Cost per craft">⚒ ${cpcText}</span>
+              ${+p.sellPrice>0?`<span class="preset-stat" title="Sell price">↑ ${sv(+p.sellPrice)}</span>`:''}
+              <span style="font-size:10px;color:var(--text3);margin-left:auto;">${date}</span>
+            </div>`;
+
+                const actions = `<div class="preset-actions">
+              <button class="btn btn-load" data-action="load" data-key="${safe}">${isActive?'✓ Loaded':'Load'}</button>
+              <button class="btn btn-icon" data-action="overwrite" data-key="${safe}" title="Overwrite with current">↑</button>
+              <button class="btn btn-icon" data-action="rename"    data-key="${safe}" title="Rename">✎</button>
+              <button class="btn btn-icon" data-action="duplicate" data-key="${safe}" title="Duplicate">⊕</button>
+              <button class="btn btn-icon btn-danger" data-action="delete" data-key="${safe}" title="Delete">✕</button>
+            </div>`;
+
+                return `<div class="preset-card${isActive?' p-active':''}">
+              <div style="display:flex;align-items:center;gap:5px;">${matIcons}${extra}</div>
+              ${namePart}
+              ${statsHtml}
+              ${actions}
+            </div>`;
+            }).join('');
+
+            el.querySelectorAll('button[data-action]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const key = btn.dataset.key,
+                        action = btn.dataset.action;
+                    if (action === 'load') cLoadPreset(key);
+                    else if (action === 'delete') cDeletePreset(key);
+                    else if (action === 'duplicate') cDuplicatePreset(key);
+                    else if (action === 'overwrite') cOverwritePreset(key);
+                    else if (action === 'rename') cRenamePreset(key);
+                });
+            });
+
+            const renameInp = el.querySelector('.preset-rename-input');
+            if (renameInp) {
+                const confirm = () => {
+                    const newName = renameInp.value.trim();
+                    const oldKey = renameInp.dataset.oldkey;
+                    if (newName && newName !== oldKey) {
+                        const presets = cLoadPresets();
+                        if (presets[oldKey]) {
+                            presets[newName] = { ...presets[oldKey] };
+                            delete presets[oldKey];
+                            if (cActivePreset === oldKey) cActivePreset = newName;
+                            cSavePresets(presets);
+                        }
+                    }
+                    cRenamingKey = null;
+                    cRenderPresets();
+                    renderAnalyze();
+                };
+                renameInp.addEventListener('keydown', e => {
+                    if (e.key === 'Enter') { e.preventDefault();
+                        confirm(); }
+                    if (e.key === 'Escape') { cRenamingKey = null;
+                        cRenderPresets(); }
+                });
+                renameInp.addEventListener('blur', confirm);
+                renameInp.focus();
+                renameInp.select();
+            }
+        }
+
+        // ── STEP NAV ─────────────────────────────────────────
+        function cScrollTo(sectionId, btn) {
+            document.querySelectorAll('.c-step-btn').forEach(b => b.classList.remove('c-active'));
+            btn.classList.add('c-active');
+            const el = g(sectionId);
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        // ── AUTO-SAVE TAXES ──────────────────────────────────
+        const TAXES_KEY = 'albionCalc_taxes';
+
+        function taxesSave() {
+            localStorage.setItem(TAXES_KEY, JSON.stringify({
+                buyTax: g('c-buyTax').value,
+                sellTax: g('c-sellTax').value,
+                setupFee: g('c-setupFee').value,
+                returnRate: g('c-returnInput').value,
+            }));
+        }
+
+        function taxesLoad() {
+            try {
+                const d = JSON.parse(localStorage.getItem(TAXES_KEY) || '{}');
+                if (d.buyTax) g('c-buyTax').value = d.buyTax;
+                if (d.sellTax) g('c-sellTax').value = d.sellTax;
+                if (d.setupFee) g('c-setupFee').value = d.setupFee;
+                if (d.returnRate) { g('c-returnInput').value = d.returnRate;
+                    cSyncReturn('input'); }
+            } catch {}
+        }
+
+        // ── INIT ─────────────────────────────────────────────
+        uOnItemType();
+        boardRender();
+        taxesLoad();
+        cInitLookup();
+        cRender();
+        cCalc();
+        cUpdateBanner();
+        cRenderPresets();
+        renderHistory();
+        renderAnalyze();
+
+        g('c-presetName').addEventListener('keydown', e => { if (e.key === 'Enter') cSavePreset(); });
+
+        // Re-render analyze when switching to it
+        // Also re-render when presets change
+        console.log('⚔️ Albion Calc loaded — happy crafting!');
+    </script>
 </body>
 </html>
